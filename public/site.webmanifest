@@ -1,6 +1,6 @@
 {
-  "name": "QR",
-  "short_name": "QR",
+  "name": "BMJ Tools",
+  "short_name": "BMJ Tools",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",

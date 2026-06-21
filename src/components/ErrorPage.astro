@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  code: string;
+  title: string;
+  description: string;
+  showToolLinks?: boolean;
+}
+
+const { code, title, description, showToolLinks = false } = Astro.props;
+---
+
+<Layout title={`${code} — ${title} | BMJ Tools`} description={description}>
+  <section class="w-full flex-1 flex flex-col items-center justify-center px-6 py-24 md:py-32 text-center min-h-[60vh]">
+    <p class="font-mono text-[100px] md:text-[140px] font-semibold tracking-[-4px] text-ink/10 leading-none select-none" aria-hidden="true">
+      {code}
+    </p>
+    <h1 class="text-[32px] md:text-[40px] font-semibold tracking-[-1.28px] text-ink mb-4 -mt-4">
+      {title}
+    </h1>
+    <p class="text-[16px] text-body max-w-[480px] mb-10 leading-relaxed">
+      {description}
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="/"
+        class="inline-flex items-center justify-center h-12 px-6 rounded-full bg-primary text-on-primary font-medium text-[16px] hover:bg-primary/90 transition-colors"
+      >
+        Back to Home
+      </a>
+      <a
+        href="/contact"
+        class="inline-flex items-center justify-center h-12 px-6 rounded-full bg-canvas text-ink font-medium text-[16px] border border-hairline hover:bg-canvas-soft transition-colors"
+      >
+        Contact Support
+      </a>
+    </div>
+
+    {showToolLinks && (
+      <div class="mt-12 flex flex-col items-center gap-3 max-w-[600px]">
+        <span class="font-mono text-[12px] text-mute uppercase tracking-widest">Popular tools</span>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <a href="/json-formatter" class="inline-flex items-center h-9 px-4 rounded-full bg-canvas text-ink text-[14px] border border-hairline hover:bg-canvas-soft transition-colors">JSON Formatter</a>
+          <a href="/password-generator" class="inline-flex items-center h-9 px-4 rounded-full bg-canvas text-ink text-[14px] border border-hairline hover:bg-canvas-soft transition-colors">Password Generator</a>
+          <a href="/image-compressor" class="inline-flex items-center h-9 px-4 rounded-full bg-canvas text-ink text-[14px] border border-hairline hover:bg-canvas-soft transition-colors">Image Compressor</a>
+        </div>
+      </div>
+    )}
+  </section>
+</Layout>

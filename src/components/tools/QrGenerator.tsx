@@ -5,7 +5,7 @@ import { Input, Label } from '../ui/Input';
 import { Download, Link as LinkIcon, Image as ImageIcon } from 'lucide-react';
 
 export function QrGenerator() {
-  const [value, setValue] = useState('https://tools.bmjapps.com');
+  const [value, setValue] = useState('https://tools.bmjapps.in');
   const [size, setSize] = useState(256);
   const [fgColor, setFgColor] = useState('#171717');
   const [bgColor, setBgColor] = useState('#ffffff');
