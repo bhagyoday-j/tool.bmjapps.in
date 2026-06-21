@@ -68,9 +68,18 @@ const {
             <a href="/sql-formatter" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">SQL</a>
             <a href="/password-generator" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">Password</a>
             <a href="/qr-generator" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">QR Code</a>
+            <a href="/image-compressor" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">Image</a>
+            <a href="/text-comparison" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">Compare</a>
+            <a href="/csv-to-json" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">CSV</a>
           </nav>
         </div>
         <div class="flex items-center gap-4">
+          <nav class="hidden lg:flex items-center gap-1">
+            <a href="/about-us" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">About</a>
+            <a href="/contact" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">Contact</a>
+            <a href="/privacy-policy" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">Privacy</a>
+            <a href="/terms" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">Terms</a>
+          </nav>
           <button id="theme-toggle" class="p-2 rounded-full border border-hairline bg-canvas hover:bg-canvas-soft text-ink transition-colors flex items-center justify-center cursor-pointer" aria-label="Toggle Dark Mode">
             <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -94,6 +103,13 @@ const {
         <a href="/image-compressor" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">Image Compressor</a>
         <a href="/text-comparison" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">Text Comparison</a>
         <a href="/csv-to-json" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">CSV to JSON</a>
+        <div class="border-t border-hairline pt-4 mt-2 flex flex-col gap-4">
+          <span class="font-mono text-[12px] text-mute uppercase tracking-widest">Company</span>
+          <a href="/about-us" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">About Us</a>
+          <a href="/contact" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">Contact Us</a>
+          <a href="/privacy-policy" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">Privacy Policy</a>
+          <a href="/terms" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">Terms & Conditions</a>
+        </div>
       </nav>
     </header>
 
@@ -114,7 +130,14 @@ const {
             A fast, beautiful collection of tools for developers. Built with Astro, Tailwind, and React.
           </p>
         </div>
-        <div class="grid grid-cols-2 gap-12 text-[14px]">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-12 text-[14px]">
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-[12px] text-ink uppercase tracking-widest mb-1">Company</span>
+            <a href="/about-us" class="text-body hover:text-ink transition-colors">About Us</a>
+            <a href="/contact" class="text-body hover:text-ink transition-colors">Contact Us</a>
+            <a href="/privacy-policy" class="text-body hover:text-ink transition-colors">Privacy Policy</a>
+            <a href="/terms" class="text-body hover:text-ink transition-colors">Terms & Conditions</a>
+          </div>
           <div class="flex flex-col gap-3">
             <span class="font-mono text-[12px] text-ink uppercase tracking-widest mb-1">Tools</span>
             <a href="/json-formatter" class="text-body hover:text-ink transition-colors">JSON Formatter</a>

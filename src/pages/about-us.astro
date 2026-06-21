@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="About Us | BMJ Tools" 
+  description="Learn more about BMJ Tools and our mission to provide the best developer utilities."
+>
+  <div class="w-full bg-canvas-soft border-b border-hairline py-12">
+    <div class="container mx-auto max-w-[800px] px-6 text-center">
+      <h1 class="text-[40px] font-semibold tracking-tight text-ink mb-4">About Us</h1>
+      <p class="text-[18px] text-body">Building fast, reliable tools for everyone.</p>
+    </div>
+  </div>
+
+  <div class="w-full flex-1 flex flex-col px-6 py-12 container mx-auto max-w-[800px]">
+    <div class="flex flex-col gap-8">
+      <div>
+        <h2 class="text-[24px] font-semibold text-ink mb-4">Our Mission</h2>
+        <p class="text-[16px] text-body leading-relaxed">At BMJ Tools, our mission is simple: to provide developers, designers, and everyday internet users with the fastest, most reliable, and beautifully designed utilities on the web. We believe that simple tasks shouldn't require complex software downloads or intrusive server-side processing.</p>
+      </div>
+      
+      <div>
+        <h2 class="text-[24px] font-semibold text-ink mb-4">Privacy First</h2>
+        <p class="text-[16px] text-body leading-relaxed">We heavily prioritize client-side processing. Whether you are generating a secure password or compressing sensitive images, we ensure that your data never leaves your browser whenever possible. This architecture not only guarantees privacy but also results in lightning-fast performance.</p>
+      </div>
+
+      <div>
+        <h2 class="text-[24px] font-semibold text-ink mb-4">The Technology</h2>
+        <p class="text-[16px] text-body leading-relaxed">Our platform is proudly built using modern web technologies including Astro, React, and Tailwind CSS. This allows us to serve statically optimized HTML pages (MPA architecture) while delivering highly interactive React islands exactly where they are needed.</p>
+      </div>
+
+      <div class="bg-canvas-soft p-6 rounded-lg border border-hairline mt-4">
+        <p class="text-[16px] text-body text-center font-medium">Thank you for choosing BMJ Tools. We are constantly evolving and adding new utilities to our suite.</p>
+      </div>
+    </div>
+  </div>
+</Layout>
