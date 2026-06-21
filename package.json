@@ -12,6 +12,21 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.4.7"
+    "@astrojs/react": "^5.0.7",
+    "astro": "^6.4.7",
+    "browser-image-compression": "^2.0.2",
+    "clsx": "^2.1.1",
+    "diff": "^9.0.0",
+    "lucide-react": "^1.21.0",
+    "papaparse": "^5.5.4",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "sql-formatter": "^15.8.1",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.1",
+    "tailwindcss": "^4.3.1"
   }
 }

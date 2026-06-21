@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { TextComparison } from '../components/tools/TextComparison';
+---
+
+<Layout 
+  title="Text Comparison" 
+  description="Find differences between two blocks of text. See insertions and deletions side-by-side."
+>
+  <div class="w-full bg-canvas-soft border-b border-hairline">
+    <div class="container mx-auto max-w-[1400px] px-6 py-8">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="h-10 w-10 rounded-full border border-hairline flex items-center justify-center bg-canvas">
+          <span class="font-mono text-[12px] text-ink">&lt;&gt;</span>
+        </div>
+        <h1 class="text-[24px] font-semibold tracking-[-0.96px] text-ink">Text Comparison</h1>
+      </div>
+      <p class="text-[16px] text-body">Quickly find the differences between original and modified text blocks.</p>
+    </div>
+  </div>
+
+  <div class="w-full flex-1 flex flex-col px-6 py-8 container mx-auto max-w-[1400px]">
+    <TextComparison client:load />
+  </div>
+</Layout>

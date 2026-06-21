@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { QrGenerator } from '../components/tools/QrGenerator';
+---
+
+<Layout 
+  title="QR Code Generator" 
+  description="Create and download high-quality QR codes from text or URLs instantly. Export as PNG or SVG."
+>
+  <div class="w-full bg-canvas-soft border-b border-hairline">
+    <div class="container mx-auto max-w-[1400px] px-6 py-8">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="h-10 w-10 rounded-full border border-hairline flex items-center justify-center bg-canvas">
+          <span class="font-mono text-[12px] text-ink">QR</span>
+        </div>
+        <h1 class="text-[24px] font-semibold tracking-[-0.96px] text-ink">QR Generator</h1>
+      </div>
+      <p class="text-[16px] text-body">Create, customize, and download high-quality QR codes instantly.</p>
+    </div>
+  </div>
+
+  <div class="w-full flex-1 flex flex-col px-6 py-12 container mx-auto max-w-[1000px]">
+    <QrGenerator client:load />
+  </div>
+</Layout>

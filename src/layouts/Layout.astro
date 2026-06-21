@@ -1,23 +1,124 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "A suite of fast, attractive online developer tools." } = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="QR" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} | JSON Formatter & Tools</title>
+    <script is:inline>
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-canvas-soft">
+    <header class="sticky top-0 z-50 w-full border-b border-hairline bg-canvas/80 backdrop-blur-md">
+      <div class="container mx-auto max-w-[1400px] flex h-16 items-center justify-between px-6">
+        <div class="flex items-center gap-6">
+          <a href="/" class="flex items-center gap-2 text-ink font-semibold tracking-tight text-lg">
+            <svg width="24" height="24" viewBox="0 0 76 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="#171717"/>
+            </svg>
+            BMJ Tools
+          </a>
+          <nav class="hidden md:flex gap-1">
+            <a href="/json-formatter" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">JSON</a>
+            <a href="/sql-formatter" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">SQL</a>
+            <a href="/password-generator" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">Password</a>
+            <a href="/qr-generator" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">QR Code</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-4">
+          <button id="theme-toggle" class="p-2 rounded-full border border-hairline bg-canvas hover:bg-canvas-soft text-ink transition-colors flex items-center justify-center cursor-pointer" aria-label="Toggle Dark Mode">
+            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+    <main class="flex-1 flex flex-col items-center w-full">
+      <slot />
+    </main>
+
+    <footer class="border-t border-hairline bg-canvas mt-auto w-full">
+      <div class="container mx-auto max-w-[1400px] py-12 px-6 flex flex-col md:flex-row justify-between gap-8">
+        <div>
+          <div class="flex items-center gap-2 text-ink font-semibold mb-4">
+             <svg width="20" height="20" viewBox="0 0 76 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="#171717"/>
+            </svg>
+            BMJ Tools
+          </div>
+          <p class="text-[12px] text-mute max-w-xs leading-relaxed">
+            A fast, beautiful collection of tools for developers. Built with Astro, Tailwind, and React.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-12 text-[14px]">
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-[12px] text-ink uppercase tracking-widest mb-1">Tools</span>
+            <a href="/json-formatter" class="text-body hover:text-ink transition-colors">JSON Formatter</a>
+            <a href="/sql-formatter" class="text-body hover:text-ink transition-colors">SQL Formatter</a>
+            <a href="/password-generator" class="text-body hover:text-ink transition-colors">Password Generator</a>
+          </div>
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-[12px] text-ink uppercase tracking-widest mb-1">Utilities</span>
+            <a href="/qr-generator" class="text-body hover:text-ink transition-colors">QR Generator</a>
+            <a href="/image-compressor" class="text-body hover:text-ink transition-colors">Image Compressor</a>
+            <a href="/text-comparison" class="text-body hover:text-ink transition-colors">Text Comparison</a>
+            <a href="/csv-to-json" class="text-body hover:text-ink transition-colors">CSV to JSON</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+      const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+      if (document.documentElement.classList.contains('dark')) {
+        themeToggleLightIcon.classList.remove('hidden');
+      } else {
+        themeToggleDarkIcon.classList.remove('hidden');
+      }
+
+      themeToggleBtn.addEventListener('click', function() {
+        themeToggleDarkIcon.classList.toggle('hidden');
+        themeToggleLightIcon.classList.toggle('hidden');
+
+        if (document.documentElement.classList.contains('dark')) {
+          document.documentElement.classList.remove('dark');
+          localStorage.theme = 'light';
+        } else {
+          document.documentElement.classList.add('dark');
+          localStorage.theme = 'dark';
+        }
+      });
+    </script>
+  </body>
+</html>

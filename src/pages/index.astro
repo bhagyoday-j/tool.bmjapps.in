@@ -1,11 +1,105 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Home">
+  <section class="w-full relative overflow-hidden bg-canvas border-b border-hairline">
+    <!-- Mesh Gradient Background -->
+    <div class="absolute inset-0 z-0 opacity-[0.15]" style="background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%); mix-blend-mode: multiply; filter: blur(60px);"></div>
+    
+    <div class="container mx-auto max-w-[1400px] relative z-10 px-6 py-[120px] md:py-[192px] flex flex-col items-center text-center">
+      <div class="inline-flex items-center rounded-full border border-hairline bg-canvas-soft px-3 py-1 text-[12px] text-body font-mono mb-8">
+        <span class="flex h-2 w-2 rounded-full bg-[#0070f3] mr-2"></span>
+        v1.0 Live
+      </div>
+      <h1 class="text-[48px] md:text-[64px] font-semibold tracking-[-2.4px] text-ink leading-tight max-w-[800px] mb-6">
+        Build and format on the edge.
+      </h1>
+      <p class="text-[18px] md:text-[20px] text-body max-w-[600px] mb-10">
+        A fast, beautiful collection of developer tools. Format JSON, generate secure passwords, compress images, and more—all directly in your browser.
+      </p>
+      <div class="flex items-center gap-4">
+        <a href="#tools" class="inline-flex items-center justify-center h-12 px-6 rounded-full bg-primary text-on-primary font-medium text-[16px] hover:bg-primary/90 transition-colors">
+          Explore Tools
+        </a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center h-12 px-6 rounded-full bg-canvas text-ink font-medium text-[16px] border border-hairline hover:bg-canvas-soft transition-colors">
+          View Documentation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" class="w-full bg-canvas-soft py-[96px]">
+    <div class="container mx-auto max-w-[1400px] px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-[32px] font-semibold tracking-[-1.28px] text-ink mb-4">Your toolkit, delivered.</h2>
+        <p class="text-[16px] text-body">Everything you need to ship faster.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- JSON Formatter -->
+        <a href="/json-formatter" class="group flex flex-col bg-canvas p-6 rounded-[8px] border border-hairline shadow-[0_1px_1px_rgba(0,0,0,0.02),0_2px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_2px_2px_rgba(0,0,0,0.04),0_8px_8px_-8px_rgba(0,0,0,0.04)] transition-all">
+          <div class="h-12 w-12 rounded-full border border-hairline flex items-center justify-center mb-6 bg-canvas-soft group-hover:border-ink transition-colors">
+            <span class="font-mono text-[14px] text-ink">{ }</span>
+          </div>
+          <h3 class="text-[20px] font-semibold tracking-[-0.6px] text-ink mb-2">JSON Formatter</h3>
+          <p class="text-[14px] text-body leading-relaxed">Format, validate, and minify JSON data instantly. Ensure your configurations and API responses are perfect.</p>
+        </a>
+
+        <!-- SQL Formatter -->
+        <a href="/sql-formatter" class="group flex flex-col bg-canvas p-6 rounded-[8px] border border-hairline shadow-[0_1px_1px_rgba(0,0,0,0.02),0_2px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_2px_2px_rgba(0,0,0,0.04),0_8px_8px_-8px_rgba(0,0,0,0.04)] transition-all">
+          <div class="h-12 w-12 rounded-full border border-hairline flex items-center justify-center mb-6 bg-canvas-soft group-hover:border-ink transition-colors">
+            <span class="font-mono text-[14px] text-ink">SQL</span>
+          </div>
+          <h3 class="text-[20px] font-semibold tracking-[-0.6px] text-ink mb-2">SQL Formatter</h3>
+          <p class="text-[14px] text-body leading-relaxed">Beautify raw SQL queries. Supports multiple dialects including PostgreSQL, MySQL, and standard SQL.</p>
+        </a>
+
+        <!-- Password Generator -->
+        <a href="/password-generator" class="group flex flex-col bg-canvas p-6 rounded-[8px] border border-hairline shadow-[0_1px_1px_rgba(0,0,0,0.02),0_2px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_2px_2px_rgba(0,0,0,0.04),0_8px_8px_-8px_rgba(0,0,0,0.04)] transition-all">
+          <div class="h-12 w-12 rounded-full border border-hairline flex items-center justify-center mb-6 bg-canvas-soft group-hover:border-ink transition-colors">
+            <span class="font-mono text-[14px] text-ink">***</span>
+          </div>
+          <h3 class="text-[20px] font-semibold tracking-[-0.6px] text-ink mb-2">Password Generator</h3>
+          <p class="text-[14px] text-body leading-relaxed">Generate secure, random passwords. Customize length, characters, and complexity with a click.</p>
+        </a>
+
+        <!-- QR Generator -->
+        <a href="/qr-generator" class="group flex flex-col bg-canvas p-6 rounded-[8px] border border-hairline shadow-[0_1px_1px_rgba(0,0,0,0.02),0_2px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_2px_2px_rgba(0,0,0,0.04),0_8px_8px_-8px_rgba(0,0,0,0.04)] transition-all">
+          <div class="h-12 w-12 rounded-full border border-hairline flex items-center justify-center mb-6 bg-canvas-soft group-hover:border-ink transition-colors">
+            <span class="font-mono text-[14px] text-ink">QR</span>
+          </div>
+          <h3 class="text-[20px] font-semibold tracking-[-0.6px] text-ink mb-2">QR Generator</h3>
+          <p class="text-[14px] text-body leading-relaxed">Create and download high-quality QR codes from text or URLs instantly. Export as PNG or SVG.</p>
+        </a>
+
+        <!-- Image Compressor -->
+        <a href="/image-compressor" class="group flex flex-col bg-canvas p-6 rounded-[8px] border border-hairline shadow-[0_1px_1px_rgba(0,0,0,0.02),0_2px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_2px_2px_rgba(0,0,0,0.04),0_8px_8px_-8px_rgba(0,0,0,0.04)] transition-all">
+          <div class="h-12 w-12 rounded-full border border-hairline flex items-center justify-center mb-6 bg-canvas-soft group-hover:border-ink transition-colors">
+            <span class="font-mono text-[14px] text-ink">JPG</span>
+          </div>
+          <h3 class="text-[20px] font-semibold tracking-[-0.6px] text-ink mb-2">Image Compressor</h3>
+          <p class="text-[14px] text-body leading-relaxed">Compress images directly in your browser. Reduce file size without losing noticeable quality.</p>
+        </a>
+
+        <!-- Text Comparison -->
+        <a href="/text-comparison" class="group flex flex-col bg-canvas p-6 rounded-[8px] border border-hairline shadow-[0_1px_1px_rgba(0,0,0,0.02),0_2px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_2px_2px_rgba(0,0,0,0.04),0_8px_8px_-8px_rgba(0,0,0,0.04)] transition-all">
+          <div class="h-12 w-12 rounded-full border border-hairline flex items-center justify-center mb-6 bg-canvas-soft group-hover:border-ink transition-colors">
+            <span class="font-mono text-[14px] text-ink">&lt;&gt;</span>
+          </div>
+          <h3 class="text-[20px] font-semibold tracking-[-0.6px] text-ink mb-2">Text Comparison</h3>
+          <p class="text-[14px] text-body leading-relaxed">Find differences between two blocks of text. See insertions and deletions side-by-side.</p>
+        </a>
+
+        <!-- CSV to JSON -->
+        <a href="/csv-to-json" class="group flex flex-col bg-canvas p-6 rounded-[8px] border border-hairline shadow-[0_1px_1px_rgba(0,0,0,0.02),0_2px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_2px_2px_rgba(0,0,0,0.04),0_8px_8px_-8px_rgba(0,0,0,0.04)] transition-all">
+          <div class="h-12 w-12 rounded-full border border-hairline flex items-center justify-center mb-6 bg-canvas-soft group-hover:border-ink transition-colors">
+            <span class="font-mono text-[14px] text-ink">CSV</span>
+          </div>
+          <h3 class="text-[20px] font-semibold tracking-[-0.6px] text-ink mb-2">CSV to JSON</h3>
+          <p class="text-[14px] text-body leading-relaxed">Convert tabular CSV data into clean, structured JSON arrays and objects. Fast and client-side.</p>
+        </a>
+      </div>
+    </div>
+  </section>
 </Layout>
