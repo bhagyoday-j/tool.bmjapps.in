@@ -60,7 +60,7 @@ const pageUrl = url ?? canonicalURL.href;
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={image} />
     <script is:inline>
-      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      if (localStorage.theme === 'dark') {
         document.documentElement.classList.add('dark');
       } else {
         document.documentElement.classList.remove('dark');
@@ -74,14 +74,14 @@ const pageUrl = url ?? canonicalURL.href;
           <a href="/" class="text-ink font-semibold tracking-tight text-lg">
             Tools
           </a>
-          <nav class="hidden md:flex gap-1">
-            <a href="/json-formatter" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">JSON</a>
-            <a href="/sql-formatter" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">SQL</a>
-            <a href="/password-generator" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">Password</a>
-            <a href="/qr-generator" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">QR Code</a>
-            <a href="/image-compressor" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">Image</a>
-            <a href="/text-comparison" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">Compare</a>
-            <a href="/csv-to-json" class="text-[14px] text-body hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors">CSV</a>
+          <nav class="hidden lg:flex flex-wrap items-center gap-1 max-w-[900px]">
+            <a href="/json-formatter" class="text-[13px] text-body hover:text-ink hover:bg-black/5 px-2.5 py-2 rounded-full transition-colors whitespace-nowrap">JSON Formatter</a>
+            <a href="/sql-formatter" class="text-[13px] text-body hover:text-ink hover:bg-black/5 px-2.5 py-2 rounded-full transition-colors whitespace-nowrap">SQL Formatter</a>
+            <a href="/password-generator" class="text-[13px] text-body hover:text-ink hover:bg-black/5 px-2.5 py-2 rounded-full transition-colors whitespace-nowrap">Password Generator</a>
+            <a href="/qr-generator" class="text-[13px] text-body hover:text-ink hover:bg-black/5 px-2.5 py-2 rounded-full transition-colors whitespace-nowrap">QR Code</a>
+            <a href="/image-compressor" class="text-[13px] text-body hover:text-ink hover:bg-black/5 px-2.5 py-2 rounded-full transition-colors whitespace-nowrap">Image Compressor</a>
+            <a href="/text-comparison" class="text-[13px] text-body hover:text-ink hover:bg-black/5 px-2.5 py-2 rounded-full transition-colors whitespace-nowrap">Text Comparison</a>
+            <a href="/csv-to-json" class="text-[13px] text-body hover:text-ink hover:bg-black/5 px-2.5 py-2 rounded-full transition-colors whitespace-nowrap">CSV to JSON</a>
           </nav>
         </div>
         <div class="flex items-center gap-4">
@@ -99,14 +99,14 @@ const pageUrl = url ?? canonicalURL.href;
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
           </button>
-          <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full border border-hairline bg-canvas hover:bg-canvas-soft text-ink transition-colors flex items-center justify-center cursor-pointer" aria-label="Toggle Menu">
+          <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-full border border-hairline bg-canvas hover:bg-canvas-soft text-ink transition-colors flex items-center justify-center cursor-pointer" aria-label="Toggle Menu">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
         </div>
       </div>
-      <nav id="mobile-menu" class="hidden md:hidden flex-col border-t border-hairline bg-canvas/95 backdrop-blur-md px-6 py-4 gap-4 absolute w-full top-16 left-0 shadow-lg z-40">
+      <nav id="mobile-menu" class="hidden lg:hidden flex-col border-t border-hairline bg-canvas/95 backdrop-blur-md px-6 py-4 gap-4 absolute w-full top-16 left-0 shadow-lg z-40">
         <a href="/json-formatter" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">JSON Formatter</a>
         <a href="/sql-formatter" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">SQL Formatter</a>
         <a href="/password-generator" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">Password Generator</a>
