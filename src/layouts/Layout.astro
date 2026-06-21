@@ -4,9 +4,16 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  url?: string;
+  image?: string;
 }
 
-const { title, description = "A suite of fast, attractive online developer tools." } = Astro.props;
+const { 
+  title, 
+  description = "A suite of fast, attractive online developer tools including JSON formatter, SQL formatter, Password Generator, and more.",
+  url = "https://tools.bmjapps.com",
+  image = "https://tools.bmjapps.com/og-image.png"
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -22,7 +29,22 @@ const { title, description = "A suite of fast, attractive online developer tools
     <meta name="apple-mobile-web-app-title" content="QR" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title} | JSON Formatter & Tools</title>
+    
+    <title>{title}</title>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={url} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={image} />
     <script is:inline>
       if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
@@ -57,8 +79,22 @@ const { title, description = "A suite of fast, attractive online developer tools
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
           </button>
+          <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full border border-hairline bg-canvas hover:bg-canvas-soft text-ink transition-colors flex items-center justify-center cursor-pointer" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
         </div>
       </div>
+      <nav id="mobile-menu" class="hidden md:hidden flex-col border-t border-hairline bg-canvas/95 backdrop-blur-md px-6 py-4 gap-4 absolute w-full top-16 left-0 shadow-lg z-40">
+        <a href="/json-formatter" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">JSON Formatter</a>
+        <a href="/sql-formatter" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">SQL Formatter</a>
+        <a href="/password-generator" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">Password Generator</a>
+        <a href="/qr-generator" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">QR Code</a>
+        <a href="/image-compressor" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">Image Compressor</a>
+        <a href="/text-comparison" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">Text Comparison</a>
+        <a href="/csv-to-json" class="text-[16px] text-body hover:text-ink transition-colors font-medium block">CSV to JSON</a>
+      </nav>
     </header>
 
     <main class="flex-1 flex flex-col items-center w-full">
@@ -119,6 +155,16 @@ const { title, description = "A suite of fast, attractive online developer tools
           localStorage.theme = 'dark';
         }
       });
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+          mobileMenu.classList.toggle('flex');
+        });
+      }
     </script>
   </body>
 </html>
