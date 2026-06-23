@@ -7,8 +7,8 @@ import Layout from '../layouts/Layout.astro';
   description="Your ultimate toolkit featuring a free online JSON Formatter, SQL Formatter, Strong Password Generator, Free Image Compressor, and CSV to JSON Converter."
 >
   <section class="w-full relative overflow-hidden bg-canvas border-b border-hairline">
-    <!-- Mesh Gradient Background -->
-    <div class="absolute inset-0 z-0 opacity-[0.15]" style="background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%); mix-blend-mode: multiply; filter: blur(60px);"></div>
+    <!-- Simplified Gradient Background -->
+    <div class="absolute inset-0 z-0 opacity-[0.08]" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
     
     <div class="container mx-auto max-w-[1400px] relative z-10 px-6 py-[120px] md:py-[192px] flex flex-col items-center text-center">
       <div class="inline-flex items-center rounded-full border border-hairline bg-canvas-soft px-3 py-1 text-[12px] text-body font-mono mb-8">
@@ -62,7 +62,7 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
 
-  <section id="tools" class="w-full bg-canvas-soft py-[96px]">
+  <section id="tools" class="w-full bg-canvas-soft py-[96px]" style="content-visibility: auto; contain-intrinsic-size: 1000px;">
     <div class="container mx-auto max-w-[1400px] px-6">
       <div class="text-center mb-16">
         <h2 class="text-[32px] font-semibold tracking-[-1.28px] text-ink mb-4">Your toolkit, delivered.</h2>
@@ -144,7 +144,7 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
   </section>
-  <section class="w-full bg-canvas py-[96px] border-t border-hairline">
+  <section class="w-full bg-canvas py-[96px] border-t border-hairline" style="content-visibility: auto; contain-intrinsic-size: 2000px;">
     <div class="container mx-auto max-w-[1000px] px-6 text-body text-[16px] leading-relaxed">
       <h2 class="text-[32px] font-semibold tracking-[-1.28px] text-ink mb-6">Welcome to Your Ultimate Online Developer Toolkit</h2>
       <p class="mb-6">In today's fast-paced development environment, having access to quick and reliable utilities is essential. Our platform is built to provide an all-in-one hub for developers, data analysts, and everyday users who need precise tools without the hassle of downloading software. From manipulating data to enhancing security, we offer a comprehensive suite of free utilities, including an advanced <strong>JSON Formatter</strong>, a robust <strong>SQL Formatter</strong>, a secure <strong>Password Generator</strong>, and a fast <strong>image compressor</strong>.</p>
@@ -169,10 +169,10 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
 
-  <section class="w-full bg-canvas-soft py-[96px] border-t border-hairline">
+  <section id="faq-section" class="w-full bg-canvas-soft py-[96px] border-t border-hairline" style="content-visibility: auto; contain-intrinsic-size: 1500px;">
     <div class="container mx-auto max-w-[1000px] px-6">
       <h2 class="text-[32px] font-semibold tracking-[-1.28px] text-ink mb-10 text-center">Frequently Asked Questions</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="faq-content">
         
         <div class="bg-canvas p-6 rounded-[8px] border border-hairline shadow-sm">
           <h3 class="text-[18px] font-semibold text-ink mb-3">What is the best password generator?</h3>
@@ -328,5 +328,30 @@ import Layout from '../layouts/Layout.astro';
       }
     ]
   }
+  </script>
+
+  <script is:inline>
+    // Lazy load FAQ section when it comes into view
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const faqContent = document.getElementById('faq-content');
+          if (faqContent) {
+            faqContent.style.opacity = '1';
+          }
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.1 });
+
+    const faqSection = document.getElementById('faq-section');
+    if (faqSection) {
+      const faqContent = document.getElementById('faq-content');
+      if (faqContent) {
+        faqContent.style.opacity = '0';
+        faqContent.style.transition = 'opacity 0.3s ease-in';
+      }
+      observer.observe(faqSection);
+    }
   </script>
 </Layout>
