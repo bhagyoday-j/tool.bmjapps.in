@@ -1,20 +1,22 @@
 import React, { useState } from 'react';
-import { format } from 'sql-formatter';
 import { Button } from '../ui/Button';
-import { Copy, Trash2, CheckCircle2, Database } from 'lucide-react';
+import { Copy, Trash2, CheckCircle2, Database, Loader2 } from 'lucide-react';
 
 export function SqlFormatter() {
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [copied, setCopied] = useState(false);
   const [dialect, setDialect] = useState<'sql' | 'postgresql' | 'mysql'>('sql');
+  const [isFormatting, setIsFormatting] = useState(false);
 
-  const handleFormat = () => {
+  const handleFormat = async () => {
     if (!input.trim()) {
       setOutput('');
       return;
     }
+    setIsFormatting(true);
     try {
+      const { format } = await import('sql-formatter');
       const formatted = format(input, {
         language: dialect,
         tabWidth: 2,
@@ -24,6 +26,8 @@ export function SqlFormatter() {
       setOutput(formatted);
     } catch (err: any) {
       setOutput(`Error parsing SQL: ${err.message}`);
+    } finally {
+      setIsFormatting(false);
     }
   };
 
@@ -53,9 +57,9 @@ export function SqlFormatter() {
             <option value="mysql">MySQL</option>
           </select>
 
-          <Button onClick={handleFormat} variant="primary" size="sm" className="gap-2">
-            <Database className="w-4 h-4" />
-            Format SQL
+          <Button onClick={handleFormat} disabled={isFormatting} variant="primary" size="sm" className="gap-2">
+            {isFormatting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Database className="w-4 h-4" />}
+            {isFormatting ? 'Formatting...' : 'Format SQL'}
           </Button>
           <Button onClick={handleClear} variant="ghost" size="sm" className="text-red-500 hover:text-red-600 hover:bg-red-50">
             <Trash2 className="w-4 h-4 mr-2" />
@@ -80,7 +84,7 @@ export function SqlFormatter() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="SELECT * FROM users WHERE active = true;"
-            className="flex-1 w-full p-4 resize-none focus:outline-none font-mono text-[13px] text-ink bg-canvas"
+                        className="flex-1 w-full p-4 resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary font-mono text-[13px] text-ink bg-canvas"
             spellCheck={false}
           />
         </div>

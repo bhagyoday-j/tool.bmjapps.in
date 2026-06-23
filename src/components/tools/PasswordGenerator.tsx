@@ -75,10 +75,10 @@ export function PasswordGenerator() {
             className="h-20 text-[24px] md:text-[32px] font-mono tracking-wider pr-[140px] text-center"
           />
           <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
-            <Button onClick={handleCopy} variant="secondary" size="sm" className="gap-2">
+            <Button onClick={handleCopy} variant="secondary" size="sm" className="gap-2" aria-label="Copy password">
               {copied ? <CheckCircle2 className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
             </Button>
-            <Button onClick={generatePassword} variant="primary" size="sm">
+            <Button onClick={generatePassword} variant="primary" size="sm" aria-label="Regenerate password">
               <RefreshCw className="w-4 h-4" />
             </Button>
           </div>

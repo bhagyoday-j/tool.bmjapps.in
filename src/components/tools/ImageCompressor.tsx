@@ -1,5 +1,4 @@
-import React, { useState, useRef } from 'react';
-import imageCompression from 'browser-image-compression';
+import React, { useState, useRef, useEffect } from 'react';
 import { Button } from '../ui/Button';
 import { Label } from '../ui/Input';
 import { UploadCloud, Download, Image as ImageIcon, ArrowRight, Loader2 } from 'lucide-react';
@@ -26,6 +25,14 @@ export function ImageCompressor() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Cleanup object URLs on unmount
+  useEffect(() => {
+    return () => {
+      if (originalUrl) URL.revokeObjectURL(originalUrl);
+      if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+    };
+  }, [originalUrl, compressedUrl]);
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -33,6 +40,10 @@ export function ImageCompressor() {
         setError('Please select a valid image file (JPG, PNG, WEBP).');
         return;
       }
+      // Revoke old URLs before setting new ones
+      if (originalUrl) URL.revokeObjectURL(originalUrl);
+      if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+      
       setOriginalFile(file);
       setOriginalUrl(URL.createObjectURL(file));
       setCompressedFile(null);
@@ -54,7 +65,12 @@ export function ImageCompressor() {
     };
 
     try {
-      const compressed = await imageCompression(originalFile, options);
+      const imageCompression = await import('browser-image-compression');
+      const compressed = await imageCompression.default(originalFile, options);
+      
+      // Revoke old compressed URL before setting new one
+      if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+      
       setCompressedFile(compressed);
       setCompressedUrl(URL.createObjectURL(compressed));
     } catch (err: any) {
@@ -187,7 +203,14 @@ export function ImageCompressor() {
                   Download
                 </Button>
               )}
-              <Button onClick={() => { setOriginalFile(null); setCompressedFile(null); }} variant="secondary" className="w-full md:w-auto">
+              <Button onClick={() => { 
+                if (originalUrl) URL.revokeObjectURL(originalUrl);
+                if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+                setOriginalFile(null); 
+                setCompressedFile(null); 
+                setOriginalUrl(null);
+                setCompressedUrl(null);
+              }} variant="secondary" className="w-full md:w-auto">
                 Reset
               </Button>
             </div>

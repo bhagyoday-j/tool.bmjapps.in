@@ -93,7 +93,7 @@ export function JsonFormatter() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Paste your JSON here..."
-            className="flex-1 w-full p-4 resize-none focus:outline-none font-mono text-[13px] text-ink bg-canvas"
+                        className="flex-1 w-full p-4 resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary font-mono text-[13px] text-ink bg-canvas"
             spellCheck={false}
           />
         </div>

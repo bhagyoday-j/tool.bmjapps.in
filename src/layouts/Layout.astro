@@ -48,6 +48,11 @@ const pageUrl = url ?? canonicalURL.href;
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
     
+    <!-- Preconnect hints for third-party scripts -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+    <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
+    
     <title>{title}</title>
     <link rel="canonical" href={canonicalURL.href} />
     
@@ -65,10 +70,15 @@ const pageUrl = url ?? canonicalURL.href;
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={image} />
     <script is:inline>
-      if (localStorage.theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
+      try {
+        if (localStorage.theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {
+        // localStorage access may be blocked in some contexts
+        console.warn('localStorage access blocked:', e);
       }
     </script>
   </head>
@@ -105,7 +115,7 @@ const pageUrl = url ?? canonicalURL.href;
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
           </button>
-          <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-full border border-hairline bg-canvas hover:bg-canvas-soft text-ink transition-colors flex items-center justify-center cursor-pointer" aria-label="Toggle Menu">
+          <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-full border border-hairline bg-canvas hover:bg-canvas-soft text-ink transition-colors flex items-center justify-center cursor-pointer" aria-label="Toggle Menu" aria-expanded="false">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -179,32 +189,44 @@ const pageUrl = url ?? canonicalURL.href;
       const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
       const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
 
-      if (document.documentElement.classList.contains('dark')) {
-        themeToggleLightIcon.classList.remove('hidden');
-      } else {
-        themeToggleDarkIcon.classList.remove('hidden');
-      }
-
-      themeToggleBtn.addEventListener('click', function() {
-        themeToggleDarkIcon.classList.toggle('hidden');
-        themeToggleLightIcon.classList.toggle('hidden');
-
+      if (themeToggleDarkIcon && themeToggleLightIcon) {
         if (document.documentElement.classList.contains('dark')) {
-          document.documentElement.classList.remove('dark');
-          localStorage.theme = 'light';
+          themeToggleLightIcon.classList.remove('hidden');
         } else {
-          document.documentElement.classList.add('dark');
-          localStorage.theme = 'dark';
+          themeToggleDarkIcon.classList.remove('hidden');
         }
-      });
+
+        themeToggleBtn?.addEventListener('click', function() {
+          themeToggleDarkIcon.classList.toggle('hidden');
+          themeToggleLightIcon.classList.toggle('hidden');
+
+          if (document.documentElement.classList.contains('dark')) {
+            document.documentElement.classList.remove('dark');
+            try {
+              localStorage.theme = 'light';
+            } catch (e) {
+              console.warn('localStorage access blocked:', e);
+            }
+          } else {
+            document.documentElement.classList.add('dark');
+            try {
+              localStorage.theme = 'dark';
+            } catch (e) {
+              console.warn('localStorage access blocked:', e);
+            }
+          }
+        });
+      }
 
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
 
       if (mobileMenuBtn && mobileMenu) {
         mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
           mobileMenu.classList.toggle('hidden');
           mobileMenu.classList.toggle('flex');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
         });
       }
     </script>

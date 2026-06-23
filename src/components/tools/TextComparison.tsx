@@ -1,19 +1,30 @@
-import React, { useState, useMemo } from 'react';
-import * as diff from 'diff';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Button } from '../ui/Button';
-import { Columns, ListTree, Eraser } from 'lucide-react';
+import { Columns, Eraser } from 'lucide-react';
 
 export function TextComparison() {
   const [original, setOriginal] = useState('');
   const [modified, setModified] = useState('');
   const [diffMode, setDiffMode] = useState<'words' | 'chars' | 'lines'>('words');
+  const [diffModule, setDiffModule] = useState<typeof import('diff') | null>(null);
+
+  // Load diff module only when both inputs have content (debounced)
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      if (original && modified) {
+        import('diff').then(setDiffModule);
+      }
+    }, 250);
+
+    return () => clearTimeout(timeoutId);
+  }, [original, modified]);
 
   const differences = useMemo(() => {
-    if (!original && !modified) return [];
-    if (diffMode === 'words') return diff.diffWords(original, modified);
-    if (diffMode === 'chars') return diff.diffChars(original, modified);
-    return diff.diffLines(original, modified);
-  }, [original, modified, diffMode]);
+    if (!diffModule || (!original && !modified)) return [];
+    if (diffMode === 'words') return diffModule.diffWords(original, modified);
+    if (diffMode === 'chars') return diffModule.diffChars(original, modified);
+    return diffModule.diffLines(original, modified);
+  }, [original, modified, diffMode, diffModule]);
 
   const handleClear = () => {
     setOriginal('');
@@ -63,7 +74,7 @@ export function TextComparison() {
             value={original}
             onChange={(e) => setOriginal(e.target.value)}
             placeholder="Paste your original text here..."
-            className="flex-1 w-full p-4 resize-none focus:outline-none font-mono text-[13px] text-ink bg-canvas"
+                        className="flex-1 w-full p-4 resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary font-mono text-[13px] text-ink bg-canvas"
             spellCheck={false}
           />
         </div>
@@ -75,7 +86,7 @@ export function TextComparison() {
             value={modified}
             onChange={(e) => setModified(e.target.value)}
             placeholder="Paste your modified text here..."
-            className="flex-1 w-full p-4 resize-none focus:outline-none font-mono text-[13px] text-ink bg-canvas"
+                        className="flex-1 w-full p-4 resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary font-mono text-[13px] text-ink bg-canvas"
             spellCheck={false}
           />
         </div>

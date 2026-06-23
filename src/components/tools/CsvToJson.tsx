@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import Papa from 'papaparse';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Button } from '../ui/Button';
 import { Copy, Trash2, ArrowRightLeft, CheckCircle2, XCircle } from 'lucide-react';
 
@@ -10,39 +9,48 @@ export function CsvToJson() {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const handleConvert = () => {
+  const handleConvert = useCallback(async () => {
     if (!input.trim()) {
       setOutput('');
       setError(null);
       return;
     }
 
-    Papa.parse(input, {
-      header: hasHeader,
-      skipEmptyLines: true,
-      complete: (results) => {
-        if (results.errors.length > 0) {
-          setError(results.errors[0].message);
-        } else {
-          setOutput(JSON.stringify(results.data, null, 2));
-          setError(null);
+    try {
+      const Papa = await import('papaparse');
+      Papa.default.parse(input, {
+        header: hasHeader,
+        skipEmptyLines: true,
+        complete: (results) => {
+          if (results.errors.length > 0) {
+            setError(results.errors[0].message);
+          } else {
+            setOutput(JSON.stringify(results.data, null, 2));
+            setError(null);
+          }
+        },
+        error: (err: any) => {
+          setError(err.message || 'Error parsing CSV');
         }
-      },
-      error: (err: any) => {
-        setError(err.message || 'Error parsing CSV');
-      }
-    });
-  };
-
-  // Auto-convert on input change or header toggle
-  useEffect(() => {
-    if (input) {
-      handleConvert();
-    } else {
-      setOutput('');
-      setError(null);
+      });
+    } catch (err: any) {
+      setError(err.message || 'Error parsing CSV');
     }
   }, [input, hasHeader]);
+
+  // Debounced auto-convert on input change or header toggle
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      if (input) {
+        handleConvert();
+      } else {
+        setOutput('');
+        setError(null);
+      }
+    }, 250);
+
+    return () => clearTimeout(timeoutId);
+  }, [input, hasHeader, handleConvert]);
 
   const handleCopy = async () => {
     if (!output) return;
@@ -101,7 +109,7 @@ export function CsvToJson() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="id,name,email&#10;1,John Doe,john@example.com&#10;2,Jane Smith,jane@example.com"
-            className="flex-1 w-full p-4 resize-none focus:outline-none font-mono text-[13px] text-ink bg-canvas"
+                        className="flex-1 w-full p-4 resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary font-mono text-[13px] text-ink bg-canvas"
             spellCheck={false}
           />
         </div>
