@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { MarkdownEditor } from '../components/tools/MarkdownEditor';
+---
+
+<Layout 
+  title="Markdown Editor | Best Online Markdown Editor with Live Preview" 
+  description="Use our free online markdown editor with live preview, syntax highlighting, math formulas, diagrams, export to PDF/HTML/MD, import from HTML, and local storage. The best markdown editor online!"
+>
+  <div class="w-full bg-canvas-soft border-b border-hairline">
+    <div class="container mx-auto max-w-[1400px] px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="h-10 w-10 rounded-full border border-hairline flex items-center justify-center bg-canvas">
+          <span class="font-mono text-[12px] text-ink">MD</span>
+        </div>
+        <h1 class="text-[20px] sm:text-[24px] font-semibold tracking-[-0.96px] text-ink">Markdown Editor</h1>
+      </div>
+      <p class="text-[14px] sm:text-[16px] text-body">Write and preview markdown in real-time with our online markdown editor featuring syntax highlighting, math formulas, diagrams, and more!</p>
+    </div>
+  </div>
+
+  <div class="w-full flex-1 flex flex-col px-4 sm:px-6 py-6 sm:py-8 container mx-auto max-w-[1400px]">
+    <MarkdownEditor client:load />
+  </div>
+
+  <section class="w-full bg-canvas py-[48px] sm:py-[64px] border-t border-hairline">
+    <div class="container mx-auto max-w-[1000px] px-4 sm:px-6 text-body text-[14px] sm:text-[16px] leading-relaxed">
+      <h2 class="text-[22px] sm:text-[28px] font-semibold tracking-[-1.12px] text-ink mb-4 sm:mb-6">Welcome to Our Markdown Editor</h2>
+      <p class="mb-4 sm:mb-6">Looking for a reliable <strong>markdown editor</strong>? Our <strong>online markdown editor</strong> is here to help you create beautiful, well-formatted content quickly and easily. Whether you're a developer, writer, or student, our <strong>markdown editor online</strong> tool provides everything you need to write, preview, and share your markdown documents.</p>
+      
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why Choose Our Markdown Editor?</h3>
+      <p class="mb-4 sm:mb-6">We've designed our tool to be the <strong>best markdown editor</strong> available online. Here's why:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Live Preview:</strong> See your markdown rendered in real-time as you type</li>
+        <li class="mb-1.5 sm:mb-2"><strong>GitHub Flavored Markdown:</strong> Full support for tables, task lists, strikethrough, and more</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Syntax Highlighting:</strong> Beautiful code block highlighting with highlight.js</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Math Formulas:</strong> Render complex math equations with KaTeX</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Diagrams:</strong> Create flowcharts, sequence diagrams, and more with Mermaid</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Export Options:</strong> Download your document as Markdown, HTML, or PDF</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Import Files:</strong> Import Markdown or HTML files (HTML is automatically converted to Markdown)</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Local Storage:</strong> Your content is automatically saved to your browser's local storage</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Word & Character Count:</strong> Track your word count, character count, and estimated reading time</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Clean Interface:</strong> Simple, distraction-free split view with editor and preview side-by-side</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Copy to Clipboard:</strong> Easily copy your markdown text with one click</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Completely Free:</strong> No registration required, no ads, no hidden costs</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">How to Use Our Online Markdown Editor</h3>
+      <p class="mb-4 sm:mb-6">Using our <strong>markdown editor online</strong> is straightforward. Simply type your markdown in the left panel, and see the live preview in the right panel. You can import files, export your document, clear the editor, or copy your markdown with the buttons at the top.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">What is Markdown?</h3>
+      <p class="mb-4 sm:mb-6">Markdown is a lightweight markup language that allows you to format plain text using simple syntax. It's widely used for documentation, README files, blog posts, and more. Our <strong>online markdown editor</strong> makes it easy to learn and use markdown without any prior experience.</p>
+
+      <p class="font-medium text-ink mt-6 sm:mt-8">Try our <strong>best markdown editor</strong> today and start creating beautiful content in minutes!</p>
+    </div>
+  </section>
+</Layout>
