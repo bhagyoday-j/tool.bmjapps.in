@@ -22,4 +22,190 @@ import { SqlFormatter } from '../components/tools/SqlFormatter';
   <div class="w-full flex-1 flex flex-col px-6 py-8 container mx-auto max-w-[1400px]">
     <SqlFormatter client:idle />
   </div>
+
+  <section class="w-full bg-canvas py-[48px] sm:py-[64px] border-t border-hairline">
+    <div class="container mx-auto max-w-[1000px] px-4 sm:px-6 text-body text-[14px] sm:text-[16px] leading-relaxed" set:html={`
+      <h2 class="text-[22px] sm:text-[28px] font-semibold tracking-[-1.12px] text-ink mb-4 sm:mb-6">SQL Formatter Online – Beautify, Indent & Clean Up Your SQL Queries Instantly</h2>
+      <p class="mb-4 sm:mb-6">We've all been there. You inherit a project, open up the codebase, and find SQL queries that look like they were written by someone who actively hated line breaks. Hundred-line queries crammed into a single string. No indentation. No consistency. Aliases that make no sense. And somehow, you're expected to modify it by Thursday.</p>
+      
+      <p class="mb-4 sm:mb-6">If that scenario sounds painfully familiar, you need a proper SQL formatter.</p>
+
+      <p class="mb-4 sm:mb-6">I've spent years writing and reviewing SQL, and I can tell you this — the difference between formatted and unformatted SQL isn't cosmetic. It's the difference between understanding a query in 10 seconds versus spending 20 minutes deciphering it.</p>
+
+      <p class="mb-4 sm:mb-6">Let me show you what I mean, and then I'll walk you through how our free online SQL formatter works.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">The Problem with Messy SQL</h3>
+      <p class="mb-4 sm:mb-6">Here's a real-world example of what unformatted SQL looks like:</p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">SELECT u.id,u.name,u.email,o.order_id,o.total_amount,p.product_name FROM users u INNER JOIN orders o ON u.id=o.user_id INNER JOIN order_items oi ON o.order_id=oi.order_id INNER JOIN products p ON oi.product_id=p.id WHERE u.status='active' AND o.created_at>='2024-01-01' GROUP BY u.id,u.name,u.email,o.order_id,o.total_amount,p.product_name HAVING o.total_amount>100 ORDER BY o.total_amount DESC LIMIT 50;</code></pre>
+      <p class="mb-4 sm:mb-6">Now here's the same query after formatting:</p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">SELECT
+    u.id,
+    u.name,
+    u.email,
+    o.order_id,
+    o.total_amount,
+    p.product_name
+FROM
+    users u
+    INNER JOIN orders o ON u.id = o.user_id
+    INNER JOIN order_items oi ON o.order_id = oi.order_id
+    INNER JOIN products p ON oi.product_id = p.id
+WHERE
+    u.status = 'active'
+    AND o.created_at >= '2024-01-01'
+GROUP BY
+    u.id,
+    u.name,
+    u.email,
+    o.order_id,
+    o.total_amount,
+    p.product_name
+HAVING
+    o.total_amount > 100
+ORDER BY
+    o.total_amount DESC
+LIMIT 50;</code></pre>
+      <p class="mb-4 sm:mb-6">Same query. Same result. But the second version? You can actually read it. You can see the joins, understand the filters, spot potential issues.</p>
+      <p class="mb-4 sm:mb-6">That's the power of SQL formatting.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">What Does a SQL Formatter Do?</h3>
+      <p class="mb-4 sm:mb-6">A SQL formatter (also called a SQL beautifier or SQL pretty printer) takes your raw, messy SQL code and restructures it with proper:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Indentation</strong> — Nested clauses are visually separated</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Line breaks</strong> — Each clause (SELECT, FROM, WHERE, JOIN) starts on its own line</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Keyword capitalization</strong> — SQL keywords appear in uppercase for clarity</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Consistent spacing</strong> — Operators and commas are properly spaced</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Alignment</strong> — Column lists and conditions line up neatly</li>
+      </ul>
+      <p class="mb-4 sm:mb-6">The tool doesn't change your query's logic at all. It just makes it readable.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">How to Use Our Online SQL Formatter</h3>
+      <p class="mb-4 sm:mb-6">I designed this tool to be as straightforward as possible:</p>
+      <ol class="list-decimal pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Paste your SQL query into the input area</li>
+        <li class="mb-1.5 sm:mb-2">Choose your preferences — indentation style, keyword case, comma placement</li>
+        <li class="mb-1.5 sm:mb-2">Click "Format SQL"</li>
+        <li class="mb-1.5 sm:mb-2">Copy the result or download it as a .sql file</li>
+      </ol>
+      <p class="mb-4 sm:mb-6">No account needed. No software to install. Works right in your browser.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Formatting Options</h3>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Indent with spaces or tabs</strong> — Pick your preference (2 spaces, 4 spaces, or tabs)</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Keyword case</strong> — UPPERCASE, lowercase, or capitalize first letter</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Comma position</strong> — Leading commas or trailing commas</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Dialect support</strong> — MySQL, PostgreSQL, SQL Server, Oracle, SQLite</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why SQL Formatting Matters More Than You Think</h3>
+      <p class="mb-4 sm:mb-6"><strong>Code Reviews Become Painless</strong><br>Ever tried reviewing a pull request with unformatted SQL? It's miserable. Formatted queries let reviewers focus on logic instead of wasting mental energy parsing the structure.</p>
+      <p class="mb-4 sm:mb-6"><strong>Bugs Become Obvious</strong><br>When your SQL is properly formatted, issues like missing JOIN conditions, incorrect WHERE clauses, or wrong GROUP BY columns practically jump off the screen. I've caught countless bugs simply by formatting a query and reading it top to bottom.</p>
+      <p class="mb-4 sm:mb-6"><strong>Onboarding New Team Members</strong><br>When a new developer joins your team, well-formatted SQL means they can understand your database queries without needing someone to walk them through every single one.</p>
+      <p class="mb-4 sm:mb-6"><strong>Self-Documenting Code</strong><br>Properly structured SQL serves as its own documentation. The logic flow is clear, the relationships between tables are visible, and the filtering criteria are easy to identify.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">SQL Formatting Best Practices</h3>
+      <p class="mb-4 sm:mb-6">After writing SQL for over a decade, here are the conventions I swear by:</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Capitalize SQL Keywords</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">-- Do this
+SELECT name FROM users WHERE active = 1
+
+-- Not this
+select name from users where active = 1</code></pre>
+      <p class="mb-4 sm:mb-6">Capitalizing keywords like SELECT, FROM, WHERE, JOIN, GROUP BY, ORDER BY, and HAVING creates a clear visual distinction between SQL syntax and your table/column names.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>One Column Per Line in SELECT</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">-- Do this
+SELECT
+    first_name,
+    last_name,
+    email,
+    created_at
+
+-- Not this
+SELECT first_name, last_name, email, created_at</code></pre>
+      <p class="mb-4 sm:mb-6">When each column sits on its own line, adding, removing, or reordering columns becomes trivial. It also makes diffs cleaner in version control.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Indent JOIN Conditions</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">FROM
+    users u
+    INNER JOIN orders o
+        ON u.id = o.user_id
+        AND o.status = 'completed'</code></pre>
+      <p class="mb-4 sm:mb-6">This makes it crystal clear which conditions belong to which JOIN.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Use Meaningful Table Aliases</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">-- Do this
+FROM users u
+INNER JOIN orders ord ON u.id = ord.user_id
+
+-- Not this
+FROM users a
+INNER JOIN orders b ON a.id = b.user_id</code></pre>
+      <p class="mb-4 sm:mb-6">Single-letter aliases are fine when they're intuitive (u for users, o for orders). Random letters like a, b, c tell you nothing.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Supported SQL Dialects</h3>
+      <p class="mb-4 sm:mb-6">Different databases have slightly different SQL syntax. Our formatter supports:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>MySQL</strong> — The most popular open-source database</li>
+        <li class="mb-1.5 sm:mb-2"><strong>PostgreSQL</strong> — Known for advanced features and standards compliance</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Microsoft SQL Server (T-SQL)</strong> — Enterprise-grade database with unique syntax</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Oracle PL/SQL</strong> — Used extensively in large enterprises</li>
+        <li class="mb-1.5 sm:mb-2"><strong>SQLite</strong> — Lightweight database used in mobile apps and embedded systems</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Standard SQL (ANSI)</strong> — The universal baseline</li>
+      </ul>
+      <p class="mb-4 sm:mb-6">The formatter recognizes dialect-specific keywords and functions, so your formatted output is always accurate for your particular database.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Common SQL Formatting Mistakes</h3>
+      <p class="mb-4 sm:mb-6"><strong>Inconsistent Style</strong><br>The worst thing you can do is mix formatting styles within the same project. Pick a convention and stick with it. Our formatter enforces consistency automatically.</p>
+      <p class="mb-4 sm:mb-6"><strong>Over-Indentation</strong><br>Some people indent so aggressively that their queries drift to the right side of the screen. Two or four spaces is plenty. You shouldn't need horizontal scrolling to read a query.</p>
+      <p class="mb-4 sm:mb-6"><strong>Ignoring Subqueries</strong><br>Subqueries need formatting too. Don't format your outer query beautifully and leave the subquery as a single-line mess.</p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">-- Format subqueries properly
+SELECT
+    u.name,
+    u.email
+FROM
+    users u
+WHERE
+    u.id IN (
+        SELECT
+            o.user_id
+        FROM
+            orders o
+        WHERE
+            o.total > 500
+    )</code></pre>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Who Benefits from a SQL Formatter?</h3>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Database administrators managing complex stored procedures</li>
+        <li class="mb-1.5 sm:mb-2">Backend developers writing queries in application code</li>
+        <li class="mb-1.5 sm:mb-2">Data engineers building ETL pipelines and data transformations</li>
+        <li class="mb-1.5 sm:mb-2">Data analysts writing reports and ad-hoc queries</li>
+        <li class="mb-1.5 sm:mb-2">Students learning SQL and trying to understand query structure</li>
+        <li class="mb-1.5 sm:mb-2">Technical writers documenting database schemas and queries</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Frequently Asked Questions</h3>
+      <p class="mb-4 sm:mb-6"><strong>Will formatting change how my query runs?</strong><br>No. Formatting only changes whitespace and line breaks. The query logic, performance, and results remain identical.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can I format stored procedures and multiple statements?</strong><br>Yes. Paste multiple SQL statements separated by semicolons, and the formatter handles each one.</p>
+      <p class="mb-4 sm:mb-6"><strong>Does the formatter work with CREATE TABLE and ALTER statements?</strong><br>Absolutely. It formats DDL (Data Definition Language) statements just as well as DML (Data Manipulation Language) queries.</p>
+      <p class="mb-4 sm:mb-6"><strong>Is my SQL data safe?</strong><br>100%. All formatting happens client-side in your browser. Your queries are never sent to any server.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can I integrate this formatter into my workflow?</strong><br>We're working on API access and IDE plugins. For now, the web tool is the fastest way to format your SQL.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why Developers Love Our SQL Formatter</h3>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Instant results</strong> — Even complex queries with dozens of JOINs format in under a second</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Dialect-aware</strong> — Handles MySQL, PostgreSQL, SQL Server, Oracle, and SQLite</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Customizable</strong> — You control indentation, keyword case, and comma placement</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Private</strong> — Your SQL never leaves your browser</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Free</strong> — No limits, no accounts, no premium tiers</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Wrapping Up</h3>
+      <p class="mb-4 sm:mb-6">Messy SQL slows everyone down — you, your teammates, and anyone who inherits your code six months from now. A SQL formatter isn't a luxury; it's a basic productivity tool that every developer and analyst should have bookmarked.</p>
+      <p class="mb-4 sm:mb-6">Take 30 seconds, paste your ugliest query into our tool, and see the difference. I promise you'll wonder how you ever lived without it.</p>
+      <p class="font-medium text-ink mt-6 sm:mt-8">Format your SQL. Your future self will thank you.</p>
+    `}>
+  </section>
 </Layout>

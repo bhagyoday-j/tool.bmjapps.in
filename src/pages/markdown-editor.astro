@@ -24,34 +24,217 @@ import { MarkdownEditor } from '../components/tools/MarkdownEditor';
   </div>
 
   <section class="w-full bg-canvas py-[48px] sm:py-[64px] border-t border-hairline">
-    <div class="container mx-auto max-w-[1000px] px-4 sm:px-6 text-body text-[14px] sm:text-[16px] leading-relaxed">
-      <h2 class="text-[22px] sm:text-[28px] font-semibold tracking-[-1.12px] text-ink mb-4 sm:mb-6">Welcome to Our Markdown Editor</h2>
-      <p class="mb-4 sm:mb-6">Looking for a reliable <strong>markdown editor</strong>? Our <strong>online markdown editor</strong> is here to help you create beautiful, well-formatted content quickly and easily. Whether you're a developer, writer, or student, our <strong>markdown editor online</strong> tool provides everything you need to write, preview, and share your markdown documents.</p>
+    <div class="container mx-auto max-w-[1000px] px-4 sm:px-6 text-body text-[14px] sm:text-[16px] leading-relaxed" set:html={`
+      <h2 class="text-[22px] sm:text-[28px] font-semibold tracking-[-1.12px] text-ink mb-4 sm:mb-6">Markdown Editor Online &ndash; Write, Preview &amp; Export Markdown in Real Time</h2>
+      <p class="mb-4 sm:mb-6">I've tried every writing tool out there. Google Docs, Microsoft Word, Notion, Bear, iA Writer, Ulysses &mdash; you name it, I've used it. And over the years, I keep coming back to one format: Markdown.</p>
       
-      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why Choose Our Markdown Editor?</h3>
-      <p class="mb-4 sm:mb-6">We've designed our tool to be the <strong>best markdown editor</strong> available online. Here's why:</p>
+      <p class="mb-4 sm:mb-6">Not because it's flashy. Not because it has a million features. But because it does one thing exceptionally well &mdash; it lets you write formatted content without taking your hands off the keyboard.</p>
+
+      <p class="mb-4 sm:mb-6">No clicking toolbar buttons. No hunting through ribbon menus. No fighting with auto-formatting that changes things you didn't ask it to change. Just you, your text, and a handful of simple symbols that turn plain text into beautifully formatted content.</p>
+
+      <p class="mb-4 sm:mb-6">If you've been meaning to learn Markdown or you're looking for a clean, distraction-free online Markdown editor, you're in the right place.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">What Is Markdown?</h3>
+      <p class="mb-4 sm:mb-6">Markdown is a lightweight markup language created by John Gruber in 2004. It uses simple, intuitive syntax to format plain text. When processed, Markdown converts to clean HTML &mdash; which means it's perfect for web content.</p>
+      <p class="mb-4 sm:mb-6">Here's what Markdown looks like:</p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm"># This is a heading
+
+This is a paragraph with **bold text** and *italic text*.
+
+## This is a subheading
+
+- Item one
+- Item two
+- Item three
+
+[Click here](https://example.com) to visit our website.</code></pre>
+      <p class="mb-4 sm:mb-6">That's it. No XML tags. No complex formatting codes. Just readable, writable plain text that converts to perfectly structured HTML.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why Markdown?</h3>
+      <p class="mb-4 sm:mb-6">I could write an entire essay on this (and basically am), but here are the core reasons:</p>
+      <p class="mb-4 sm:mb-6"><strong>Speed</strong><br>Formatting in Markdown is faster than any WYSIWYG editor. Want bold text? Type **bold**. Want a heading? Start the line with #. Want a list? Start each line with -. You never move your hands from the keyboard.</p>
+      <p class="mb-4 sm:mb-6"><strong>Portability</strong><br>Markdown files are plain text. They open in any text editor on any operating system. Your writing isn't locked into a proprietary format. A .md file written in 2024 will be readable in 2054.</p>
+      <p class="mb-4 sm:mb-6"><strong>Version Control Friendly</strong><br>Because Markdown is plain text, it works beautifully with Git and other version control systems. You can track changes, review diffs, and collaborate on documents using the same workflows you use for code.</p>
+      <p class="mb-4 sm:mb-6"><strong>Clean HTML Output</strong><br>Markdown converts to semantic HTML. No inline styles. No empty spans. No bloated markup. Just clean &lt;h1&gt;, &lt;p&gt;, &lt;strong&gt;, &lt;em&gt;, &lt;ul&gt;, and &lt;a&gt; tags that render perfectly everywhere.</p>
+      <p class="mb-4 sm:mb-6"><strong>Universal Support</strong><br>Markdown is used by GitHub, GitLab, Reddit, Stack Overflow, Discord, Slack, Notion, Jupyter Notebooks, Jekyll, Hugo, Gatsby, and thousands of other platforms. Learn it once, use it everywhere.</p>
+      <p class="mb-4 sm:mb-6"><strong>Distraction-Free Writing</strong><br>No toolbars. No formatting panels. No notification badges. Just a clean text area where you focus on writing, not formatting.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">How Our Online Markdown Editor Works</h3>
+      <p class="mb-4 sm:mb-6">Our editor gives you the best of both worlds &mdash; the simplicity of Markdown writing with the immediate feedback of live preview.</p>
+      <p class="mb-4 sm:mb-6"><strong>Split-Pane Interface</strong><br>The left pane is your editor &mdash; type Markdown here. The right pane shows the rendered output in real time. Every keystroke updates the preview instantly, so you always know exactly how your content will look.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Features</h3>
       <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
-        <li class="mb-1.5 sm:mb-2"><strong>Live Preview:</strong> See your markdown rendered in real-time as you type</li>
-        <li class="mb-1.5 sm:mb-2"><strong>GitHub Flavored Markdown:</strong> Full support for tables, task lists, strikethrough, and more</li>
-        <li class="mb-1.5 sm:mb-2"><strong>Syntax Highlighting:</strong> Beautiful code block highlighting with highlight.js</li>
-        <li class="mb-1.5 sm:mb-2"><strong>Math Formulas:</strong> Render complex math equations with KaTeX</li>
-        <li class="mb-1.5 sm:mb-2"><strong>Diagrams:</strong> Create flowcharts, sequence diagrams, and more with Mermaid</li>
-        <li class="mb-1.5 sm:mb-2"><strong>Export Options:</strong> Download your document as Markdown, HTML, or PDF</li>
-        <li class="mb-1.5 sm:mb-2"><strong>Import Files:</strong> Import Markdown or HTML files (HTML is automatically converted to Markdown)</li>
-        <li class="mb-1.5 sm:mb-2"><strong>Local Storage:</strong> Your content is automatically saved to your browser's local storage</li>
-        <li class="mb-1.5 sm:mb-2"><strong>Word & Character Count:</strong> Track your word count, character count, and estimated reading time</li>
-        <li class="mb-1.5 sm:mb-2"><strong>Clean Interface:</strong> Simple, distraction-free split view with editor and preview side-by-side</li>
-        <li class="mb-1.5 sm:mb-2"><strong>Copy to Clipboard:</strong> Easily copy your markdown text with one click</li>
-        <li class="mb-1.5 sm:mb-2"><strong>Completely Free:</strong> No registration required, no ads, no hidden costs</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Real-time preview</strong> &mdash; See rendered output as you type</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Syntax highlighting</strong> &mdash; Markdown syntax is color-coded in the editor for easy reading</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Full-screen mode</strong> &mdash; Maximize your writing space by hiding everything else</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Dark mode</strong> &mdash; Easy on the eyes during late-night writing sessions</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Export options</strong> &mdash; Download as .md, .html, or .pdf</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Copy HTML</strong> &mdash; Get the generated HTML with one click</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Table of contents</strong> &mdash; Auto-generated from your headings</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Word and character count</strong> &mdash; Track your document length in real time</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Auto-save</strong> &mdash; Your work is saved locally so you never lose it</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Keyboard shortcuts</strong> &mdash; Ctrl+B for bold, Ctrl+I for italic, and more</li>
       </ul>
 
-      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">How to Use Our Online Markdown Editor</h3>
-      <p class="mb-4 sm:mb-6">Using our <strong>markdown editor online</strong> is straightforward. Simply type your markdown in the left panel, and see the live preview in the right panel. You can import files, export your document, clear the editor, or copy your markdown with the buttons at the top.</p>
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Markdown Syntax Guide</h3>
+      <p class="mb-4 sm:mb-6">Here's a complete reference for everything you can do in Markdown:</p>
+      <p class="mb-4 sm:mb-6"><strong>Headings</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm"># Heading 1
+## Heading 2
+### Heading 3
+#### Heading 4
+##### Heading 5
+###### Heading 6</code></pre>
+      <p class="mb-4 sm:mb-6">Use headings to structure your document. Heading 1 is the title, Heading 2 for major sections, Heading 3 for subsections, and so on.</p>
 
-      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">What is Markdown?</h3>
-      <p class="mb-4 sm:mb-6">Markdown is a lightweight markup language that allows you to format plain text using simple syntax. It's widely used for documentation, README files, blog posts, and more. Our <strong>online markdown editor</strong> makes it easy to learn and use markdown without any prior experience.</p>
+      <p class="mb-4 sm:mb-6"><strong>Text Formatting</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">**Bold text**
+*Italic text*
+***Bold and italic***
+~~Strikethrough~~
+&#96;Inline code&#96;</code></pre>
 
-      <p class="font-medium text-ink mt-6 sm:mt-8">Try our <strong>best markdown editor</strong> today and start creating beautiful content in minutes!</p>
+      <p class="mb-4 sm:mb-6"><strong>Links</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">[Link text](https://example.com)
+[Link with title](https://example.com "Hover text")</code></pre>
+
+      <p class="mb-4 sm:mb-6"><strong>Images</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">![Alt text](image-url.jpg)
+![Alt text](image-url.jpg "Optional title")</code></pre>
+
+      <p class="mb-4 sm:mb-6"><strong>Lists</strong><br>Unordered lists:</p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">- Item one
+- Item two
+  - Nested item
+  - Another nested item
+- Item three</code></pre>
+      <p class="mb-4 sm:mb-6">Ordered lists:</p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">1. First item
+2. Second item
+3. Third item</code></pre>
+
+      <p class="mb-4 sm:mb-6"><strong>Blockquotes</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">&gt; This is a blockquote.
+&gt; It can span multiple lines.
+&gt;
+&gt; &gt; And can be nested.</code></pre>
+
+      <p class="mb-4 sm:mb-6"><strong>Code Blocks</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">&#96;&#96;&#96;javascript
+function greet(name) {
+  return &grave;Hello, name!&grave;;
+}
+&#96;&#96;&#96;</code></pre>
+      <p class="mb-4 sm:mb-6">Specify the language after the opening backticks for syntax highlighting.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Tables</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">| Column 1 | Column 2 | Column 3 |
+|----------|----------|----------|
+| Row 1    | Data     | Data     |
+| Row 2    | Data     | Data     |
+| Row 3    | Data     | Data     |</code></pre>
+      <p class="mb-4 sm:mb-6">Align columns by adding colons to the separator line:</p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">| Left | Center | Right |
+|:-----|:------:|------:|
+| L    | C      | R     |</code></pre>
+
+      <p class="mb-4 sm:mb-6"><strong>Horizontal Rules</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">---
+***
+___</code></pre>
+      <p class="mb-4 sm:mb-6">Any of these creates a horizontal line.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Task Lists</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">- [x] Completed task
+- [ ] Incomplete task
+- [ ] Another task</code></pre>
+
+      <p class="mb-4 sm:mb-6"><strong>Footnotes</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">Here is a statement that needs a source.[^1]
+
+[^1]: This is the footnote content.</code></pre>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Who Uses Markdown?</h3>
+      <p class="mb-4 sm:mb-6"><strong>Developers</strong><br>README files, documentation, code comments, pull request descriptions, wiki pages &mdash; the developer world runs on Markdown. If you're a developer and you don't know Markdown, you're at a significant disadvantage.</p>
+      <p class="mb-4 sm:mb-6"><strong>Technical Writers</strong><br>Documentation platforms like Read the Docs, GitBook, and MkDocs use Markdown as their primary authoring format. Technical writers who know Markdown are significantly more productive than those who don't.</p>
+      <p class="mb-4 sm:mb-6"><strong>Bloggers</strong><br>Static site generators like Jekyll, Hugo, Gatsby, and Next.js use Markdown for content. Write your blog posts in Markdown, and the generator converts them to beautiful web pages automatically.</p>
+      <p class="mb-4 sm:mb-6"><strong>Students and Academics</strong><br>Taking notes in Markdown is fast and produces well-structured documents. Combined with tools like Pandoc, you can convert Markdown to Word documents, PDFs, LaTeX, and presentation slides.</p>
+      <p class="mb-4 sm:mb-6"><strong>Content Marketers</strong><br>Writing content in Markdown keeps the focus on the words, not the formatting. Export to HTML for CMS platforms, or convert to other formats as needed.</p>
+      <p class="mb-4 sm:mb-6"><strong>Anyone Who Writes</strong><br>If you write anything that ends up on the web &mdash; emails, forum posts, documentation, articles &mdash; Markdown is worth learning. It takes about 15 minutes to learn the basics and will save you countless hours over your lifetime.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Markdown Editor Tips</h3>
+      <p class="mb-4 sm:mb-6"><strong>Use Heading Hierarchy</strong><br>Start with # Title, then use ## Section, ### Subsection. Don't skip levels (going from ## to ####). Proper heading structure improves readability and helps with SEO when converted to HTML.</p>
+      <p class="mb-4 sm:mb-6"><strong>One Sentence Per Line</strong><br>This is a practice from the writing world that works beautifully with Markdown:</p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">This is the first sentence.
+This is the second sentence.
+Both render as a single paragraph.</code></pre>
+      <p class="mb-4 sm:mb-6">When you edit, you can see exactly which sentence changed in your version control diff.</p>
+      <p class="mb-4 sm:mb-6"><strong>Use Reference-Style Links for Clean Text</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">Check out [our tool][1] for the best results.
+
+[1]: https://example.com/tool</code></pre>
+      <p class="mb-4 sm:mb-6">This keeps your paragraphs clean and moves URLs to the bottom of the document.</p>
+      <p class="mb-4 sm:mb-6"><strong>Preview Regularly</strong><br>Our live preview is there for a reason. Glance at the right pane every few paragraphs to make sure everything renders as expected.</p>
+      <p class="mb-4 sm:mb-6"><strong>Learn the Keyboard Shortcuts</strong><br>Most Markdown editors (including ours) support shortcuts:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Ctrl+B &mdash; Bold</li>
+        <li class="mb-1.5 sm:mb-2">Ctrl+I &mdash; Italic</li>
+        <li class="mb-1.5 sm:mb-2">Ctrl+K &mdash; Insert link</li>
+        <li class="mb-1.5 sm:mb-2">Ctrl+Shift+C &mdash; Code block</li>
+        <li class="mb-1.5 sm:mb-2">Ctrl+Shift+L &mdash; Unordered list</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Markdown vs. Other Formats</h3>
+      <table class="w-full border-collapse border border-hairline mb-4 sm:mb-6">
+        <thead>
+          <tr class="bg-canvas-soft">
+            <th class="border border-hairline p-2 text-left">Feature</th>
+            <th class="border border-hairline p-2 text-left">Markdown</th>
+            <th class="border border-hairline p-2 text-left">Google Docs</th>
+            <th class="border border-hairline p-2 text-left">Word</th>
+            <th class="border border-hairline p-2 text-left">HTML</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="border border-hairline p-2">Learning curve</td><td class="border border-hairline p-2">Low</td><td class="border border-hairline p-2">Low</td><td class="border border-hairline p-2">Low</td><td class="border border-hairline p-2">Medium</td></tr>
+          <tr><td class="border border-hairline p-2">Speed of writing</td><td class="border border-hairline p-2">Fast</td><td class="border border-hairline p-2">Medium</td><td class="border border-hairline p-2">Medium</td><td class="border border-hairline p-2">Slow</td></tr>
+          <tr><td class="border border-hairline p-2">Version control</td><td class="border border-hairline p-2">Excellent</td><td class="border border-hairline p-2">Poor</td><td class="border border-hairline p-2">Poor</td><td class="border border-hairline p-2">Good</td></tr>
+          <tr><td class="border border-hairline p-2">Portability</td><td class="border border-hairline p-2">Excellent</td><td class="border border-hairline p-2">Poor</td><td class="border border-hairline p-2">Medium</td><td class="border border-hairline p-2">Good</td></tr>
+          <tr><td class="border border-hairline p-2">File size</td><td class="border border-hairline p-2">Tiny</td><td class="border border-hairline p-2">Large</td><td class="border border-hairline p-2">Large</td><td class="border border-hairline p-2">Small</td></tr>
+          <tr><td class="border border-hairline p-2">Rich formatting</td><td class="border border-hairline p-2">Limited</td><td class="border border-hairline p-2">Excellent</td><td class="border border-hairline p-2">Excellent</td><td class="border border-hairline p-2">Excellent</td></tr>
+          <tr><td class="border border-hairline p-2">Offline support</td><td class="border border-hairline p-2">Yes</td><td class="border border-hairline p-2">Limited</td><td class="border border-hairline p-2">Yes</td><td class="border border-hairline p-2">Yes</td></tr>
+          <tr><td class="border border-hairline p-2">Cost</td><td class="border border-hairline p-2">Free</td><td class="border border-hairline p-2">Free</td><td class="border border-hairline p-2">Paid</td><td class="border border-hairline p-2">Free</td></tr>
+        </tbody>
+      </table>
+      <p class="mb-4 sm:mb-6">Markdown wins on speed, portability, and version control. Rich text editors win on complex formatting (tables with merged cells, embedded charts, etc.). Choose the right tool for the job.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Frequently Asked Questions</h3>
+      <p class="mb-4 sm:mb-6"><strong>Do I need to install anything to use the Markdown editor?</strong><br>No. It runs entirely in your browser. Just open the page and start writing.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can I save my work?</strong><br>The editor auto-saves to your browser's local storage. You can also download your file as .md, .html, or .pdf at any time.</p>
+      <p class="mb-4 sm:mb-6"><strong>Does Markdown support images from my computer?</strong><br>In our online editor, you can drag and drop images or paste them from your clipboard. They're embedded directly in the preview.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can I use custom CSS for the preview?</strong><br>Our editor includes several theme options for the preview pane. For fully custom styling, export the HTML and apply your own CSS.</p>
+      <p class="mb-4 sm:mb-6"><strong>Is Markdown good for long documents?</strong><br>Absolutely. Many books have been written in Markdown. For very long documents, consider splitting into multiple files and using a tool like Pandoc or MkDocs to compile them.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can I convert Markdown to Word or PDF?</strong><br>Yes. Our tool exports to HTML and PDF directly. For Word (.docx) conversion, tools like Pandoc handle this perfectly.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why Our Markdown Editor?</h3>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Real-time split-pane preview</strong> &mdash; Instant visual feedback</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Syntax highlighting</strong> &mdash; Markdown elements are visually distinct</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Multiple export formats</strong> &mdash; .md, .html, .pdf</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Dark mode</strong> &mdash; Because you asked for it</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Auto-save</strong> &mdash; Never lose your work</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Full-screen focus mode</strong> &mdash; Distraction-free writing</li>
+        <li class="mb-1.5 sm:mb-2"><strong>No account required</strong> &mdash; Just open and write</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Works on mobile</strong> &mdash; Responsive design for all devices</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Free</strong> &mdash; No limits, no premium tiers, no catches</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Start Writing</h3>
+      <p class="mb-4 sm:mb-6">Markdown is the sweet spot between plain text and rich formatting. It's fast, portable, version-control friendly, and universally supported. Once you start writing in Markdown, going back to clunky word processors feels like going back to dial-up internet.</p>
+      <p class="mb-4 sm:mb-6">Our online Markdown editor gives you everything you need &mdash; a clean writing environment, live preview, syntax highlighting, and easy export. No downloads, no accounts, no complexity.</p>
+      <p class="font-medium text-ink mt-6 sm:mt-8">Open the editor. Start writing. Let the formatting take care of itself.</p>
+    `}>
     </div>
   </section>
 </Layout>

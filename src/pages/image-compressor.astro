@@ -22,4 +22,145 @@ import { ImageCompressor } from '../components/tools/ImageCompressor';
   <div class="w-full flex-1 flex flex-col px-6 py-12 container mx-auto max-w-[1000px]">
     <ImageCompressor client:idle />
   </div>
+
+  <section class="w-full bg-canvas py-[48px] sm:py-[64px] border-t border-hairline">
+    <div class="container mx-auto max-w-[1000px] px-4 sm:px-6 text-body text-[14px] sm:text-[16px] leading-relaxed" set:html={`
+      <h2 class="text-[22px] sm:text-[28px] font-semibold tracking-[-1.12px] text-ink mb-4 sm:mb-6">Image Compressor – Reduce Image File Size Without Losing Quality</h2>
+      <p class="mb-4 sm:mb-6">Let me paint a picture for you (pun intended). You upload a beautiful hero image to your website. It looks stunning. Crisp, vibrant, professional. Then you check your page load time — 8.4 seconds. Your bounce rate? Through the roof. Your Google PageSpeed score? A depressing 34 out of 100.</p>
+      
+      <p class="mb-4 sm:mb-6">The culprit? That gorgeous hero image is 4.7 MB.</p>
+
+      <p class="mb-4 sm:mb-6">This scenario plays out thousands of times every day across the web. People upload full-resolution images straight from their cameras or design tools, never thinking about file size. And their websites suffer for it.</p>
+
+      <p class="mb-4 sm:mb-6">An image compressor fixes this problem in seconds. Upload your image, compress it, download a version that's 60-80% smaller — and visually identical to the original.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why Image Compression Matters</h3>
+      <p class="mb-4 sm:mb-6"><strong>Website Speed</strong><br>Images typically account for 50-65% of a webpage's total size. A single uncompressed photo can be larger than all your HTML, CSS, and JavaScript combined. Compressing images is the single most impactful thing you can do to speed up your website.</p>
+      <p class="mb-4 sm:mb-6">Google's research shows that:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">53% of mobile users abandon sites that take over 3 seconds to load</li>
+        <li class="mb-1.5 sm:mb-2">A 1-second delay in page load time reduces conversions by 7%</li>
+        <li class="mb-1.5 sm:mb-2">Faster sites rank higher in search results</li>
+      </ul>
+
+      <p class="mb-4 sm:mb-6"><strong>SEO Impact</strong><br>Google has explicitly stated that page speed is a ranking factor. Core Web Vitals — Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), and First Input Delay (FID) — are directly affected by image sizes. Compressed images mean faster LCP, which means better rankings.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Bandwidth and Storage Costs</strong><br>If you're hosting a website with thousands of images, the difference between 3 MB originals and 300 KB compressed versions adds up fast — both in storage costs and bandwidth usage.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>User Experience</strong><br>Nobody enjoys waiting for images to load. Progressive loading, blank spaces, and slow-rendering galleries frustrate users and damage your brand perception.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Email Attachments</strong><br>Most email providers limit attachment sizes to 25 MB. If you're sending multiple images via email, compression is essential.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Social Media Uploads</strong><br>Platforms like Instagram, Facebook, and Twitter compress your images anyway — often aggressively and with noticeable quality loss. By compressing images yourself with careful settings, you maintain more control over the final quality.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">How Our Image Compressor Works</h3>
+      <p class="mb-4 sm:mb-6">Our tool uses smart compression algorithms that analyze your image and remove unnecessary data while preserving visual quality.</p>
+      <ol class="list-decimal pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Upload your image (JPEG, PNG, WebP, or GIF)</li>
+        <li class="mb-1.5 sm:mb-2">Adjust the quality slider (or use our recommended settings)</li>
+        <li class="mb-1.5 sm:mb-2">Preview the compressed result side-by-side with the original</li>
+        <li class="mb-1.5 sm:mb-2">Download the compressed image</li>
+      </ol>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">What Happens During Compression?</h3>
+      <p class="mb-4 sm:mb-6">Without getting too technical, here's what our compressor does:</p>
+      <p class="mb-4 sm:mb-6"><strong>For JPEG images:</strong> Removes metadata (EXIF data), optimizes Huffman coding tables, reduces color precision in areas where the human eye can't distinguish differences, and applies quantization to frequency data.</p>
+      <p class="mb-4 sm:mb-6"><strong>For PNG images:</strong> Applies better deflate compression, removes unnecessary metadata chunks, reduces color palette when possible, and optimizes filter strategies.</p>
+      <p class="mb-4 sm:mb-6"><strong>For WebP images:</strong> Uses both lossy and lossless compression techniques specific to the WebP format, achieving smaller file sizes than JPEG and PNG at equivalent quality.</p>
+      <p class="mb-4 sm:mb-6"><strong>For GIF images:</strong> Optimizes color tables, removes redundant frames in animations, and applies better LZW compression.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Lossy vs. Lossless Compression — What's the Difference?</h3>
+      <p class="mb-4 sm:mb-6">This is probably the most important concept in image compression, so let me explain it clearly.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Lossy Compression</strong><br>Permanently removes some image data to achieve smaller file sizes. The removed data is typically in areas where human perception is weakest — subtle color variations, fine texture details in complex areas.</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Pros:</strong> Dramatically smaller file sizes (70-90% reduction), visually imperceptible quality loss at moderate settings</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Cons:</strong> Quality loss is permanent — you can't get the data back, aggressive compression causes visible artifacts (blockiness, color banding)</li>
+      </ul>
+      <p class="mb-4 sm:mb-6"><strong>Best for:</strong> Photographs, complex images with many colors, web images, social media</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Lossless Compression</strong><br>Reduces file size without losing any image data. The decompressed image is bit-for-bit identical to the original.</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Pros:</strong> Zero quality loss, reversible — original data is fully preserved</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Cons:</strong> Smaller file size reduction (10-40% typically), files remain larger than lossy equivalents</li>
+      </ul>
+      <p class="mb-4 sm:mb-6"><strong>Best for:</strong> Screenshots, logos, graphics with text, images that will be edited further, medical/scientific images where accuracy matters</p>
+      <p class="mb-4 sm:mb-6">Our tool supports both modes so you can choose based on your needs.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Image Formats Explained</h3>
+      <p class="mb-4 sm:mb-6"><strong>JPEG (JPG)</strong><br>The workhorse of web images. Uses lossy compression and excels at photographs and complex images with smooth color gradients. Not ideal for images with text, sharp edges, or transparency.</p>
+      <p class="mb-4 sm:mb-6"><strong>PNG</strong><br>Supports lossless compression and transparency (alpha channel). Perfect for logos, icons, screenshots, and graphics with text. File sizes tend to be larger than JPEG for photographs.</p>
+      <p class="mb-4 sm:mb-6"><strong>WebP</strong><br>Google's modern format that supports both lossy and lossless compression. Produces files 25-35% smaller than JPEG at equivalent quality. Supported by all modern browsers.</p>
+      <p class="mb-4 sm:mb-6"><strong>GIF</strong><br>Limited to 256 colors, so it's not suitable for photographs. Primarily used for simple animations. File sizes can be surprisingly large for animated GIFs.</p>
+      <p class="mb-4 sm:mb-6"><strong>SVG</strong><br>Not a pixel-based format — it's vector graphics defined by math. Infinitely scalable without quality loss. Ideal for logos, icons, and illustrations. Our compressor handles pixel-based formats; SVG optimization is a different process.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">How Much Compression Is Too Much?</h3>
+      <p class="mb-4 sm:mb-6">This depends on your use case, but here are my guidelines:</p>
+      <p class="mb-4 sm:mb-6"><strong>For Web Use</strong><br>Quality 80-85% — Sweet spot for most web images. Significant file size reduction with virtually no visible quality loss.<br>Quality 60-75% — Noticeable on close inspection but perfectly acceptable for thumbnails, background images, and non-critical visuals.<br>Quality below 50% — Visible artifacts. Only acceptable for very small thumbnails.</p>
+      <p class="mb-4 sm:mb-6"><strong>For Print</strong><br>Quality 90-100% — Print requires higher quality because images are viewed at close range and higher DPI.</p>
+      <p class="mb-4 sm:mb-6"><strong>For Archival</strong><br>Lossless only — If you're archiving original images, always keep lossless copies. Compress lossy copies for distribution.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Image Compression for WordPress Users</h3>
+      <p class="mb-4 sm:mb-6">If you run a WordPress site, image compression should be automatic. Here's my recommended workflow:</p>
+      <ol class="list-decimal pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Before uploading: Run images through our compressor to reduce file size</li>
+        <li class="mb-1.5 sm:mb-2">During upload: WordPress generates multiple thumbnail sizes automatically</li>
+        <li class="mb-1.5 sm:mb-2">After upload: Make sure you're serving the right size for each use case</li>
+      </ol>
+      <p class="mb-4 sm:mb-6">Don't upload a 4000x3000 pixel image if it's only displayed at 800x600 on your site. Resize first, then compress.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Common WordPress Image Mistakes</strong></p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Uploading images straight from your phone (often 4-8 MB each)</li>
+        <li class="mb-1.5 sm:mb-2">Using PNG format for photographs (should be JPEG or WebP)</li>
+        <li class="mb-1.5 sm:mb-2">Not specifying width and height attributes (causes layout shift)</li>
+        <li class="mb-1.5 sm:mb-2">Ignoring WebP format (30%+ savings over JPEG)</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Bulk Image Compression</h3>
+      <p class="mb-4 sm:mb-6">Need to compress multiple images at once? Our tool supports batch compression. Upload up to 20 images simultaneously, apply the same compression settings to all of them, and download them as a ZIP file.</p>
+      <p class="mb-4 sm:mb-6">This is a massive time saver when you're:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Preparing product images for an e-commerce store</li>
+        <li class="mb-1.5 sm:mb-2">Compressing photos for a blog post</li>
+        <li class="mb-1.5 sm:mb-2">Optimizing an entire image gallery</li>
+        <li class="mb-1.5 sm:mb-2">Preparing images for email marketing</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Image Compression Checklist</h3>
+      <p class="mb-4 sm:mb-6">Before publishing any image online, run through this quick checklist:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Is the image the correct dimensions? (Don't serve a 4000px image in a 400px container)</li>
+        <li class="mb-1.5 sm:mb-2">Is it the right format? (JPEG for photos, PNG for graphics with transparency, WebP for maximum compression)</li>
+        <li class="mb-1.5 sm:mb-2">Has it been compressed? (Use our tool!)</li>
+        <li class="mb-1.5 sm:mb-2">Is the file size under 200 KB for standard web images?</li>
+        <li class="mb-1.5 sm:mb-2">Have you removed unnecessary metadata?</li>
+        <li class="mb-1.5 sm:mb-2">Does it have proper alt text for SEO and accessibility?</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Frequently Asked Questions</h3>
+      <p class="mb-4 sm:mb-6"><strong>How much can I compress an image without losing quality?</strong><br>For JPEG images, you can typically reduce file size by 60-80% at quality level 80 with no visible difference. PNG images can be losslessly compressed by 10-40%.</p>
+      <p class="mb-4 sm:mb-6"><strong>Does compression affect image dimensions?</strong><br>No. Compression reduces file size without changing the width or height of your image. If you want to resize, that's a separate step.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can I compress images on my phone?</strong><br>Yes. Our tool works on mobile browsers. Upload images directly from your phone's camera roll.</p>
+      <p class="mb-4 sm:mb-6"><strong>Is the compression reversible?</strong><br>Lossless compression is reversible — the original data is fully preserved. Lossy compression is not — once data is removed, it's gone permanently. Always keep a backup of your originals.</p>
+      <p class="mb-4 sm:mb-6"><strong>What's the best image format for websites in 2024?</strong><br>WebP offers the best compression-to-quality ratio and is supported by all modern browsers. Use WebP as your primary format with JPEG fallbacks for older browsers.</p>
+      <p class="mb-4 sm:mb-6"><strong>Will compressed images look bad on retina displays?</strong><br>Not if you follow best practices. Serve images at 2x the display dimensions (e.g., an 800x600 image for a 400x300 display container) and compress at quality 80-85%.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why Our Image Compressor Stands Out</h3>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Smart compression</strong> — Automatically finds the optimal balance between size and quality</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Side-by-side preview</strong> — Compare original and compressed versions before downloading</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Multiple format support</strong> — JPEG, PNG, WebP, GIF</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Batch processing</strong> — Compress multiple images simultaneously</li>
+        <li class="mb-1.5 sm:mb-2"><strong>No upload limits</strong> — Process images up to 50 MB</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Privacy first</strong> — Images are processed in your browser and never stored on our servers</li>
+        <li class="mb-1.5 sm:mb-2"><strong>100% free</strong> — No watermarks, no account required, no premium gating</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">The Bottom Line</h3>
+      <p class="mb-4 sm:mb-6">Every kilobyte counts. Unoptimized images are the biggest performance killer on the web, and fixing them is one of the easiest wins you'll ever get.</p>
+      <p class="mb-4 sm:mb-6">Spend 10 seconds compressing each image before you publish it. Your website will be faster, your SEO will improve, your users will be happier, and your hosting costs will go down.</p>
+      <p class="font-medium text-ink mt-6 sm:mt-8">Upload. Compress. Download. That's it.</p>
+    `}>
+  </section>
 </Layout>

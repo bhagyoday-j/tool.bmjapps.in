@@ -22,4 +22,126 @@ import { TextComparison } from '../components/tools/TextComparison';
   <div class="w-full flex-1 flex flex-col px-6 py-8 container mx-auto max-w-[1400px]">
     <TextComparison client:idle />
   </div>
+
+  <section class="w-full bg-canvas py-[48px] sm:py-[64px] border-t border-hairline">
+    <div class="container mx-auto max-w-[1000px] px-4 sm:px-6 text-body text-[14px] sm:text-[16px] leading-relaxed" set:html={`
+      <h2 class="text-[22px] sm:text-[28px] font-semibold tracking-[-1.12px] text-ink mb-4 sm:mb-6">Text Comparison Tool – Compare Two Texts and Find Every Difference Instantly</h2>
+      <p class="mb-4 sm:mb-6">Finding differences between two pieces of text sounds simple until you actually have to do it. Staring at two nearly identical paragraphs, squinting at your screen, reading line by line, trying to spot what changed — it's tedious, error-prone, and a total waste of your time.</p>
+      
+      <p class="mb-4 sm:mb-6">Maybe you're comparing two versions of a contract and need to know exactly what the other party changed. Maybe you're reviewing code and need to see what a colleague modified. Maybe a student submitted suspiciously similar work to another student, and you need proof.</p>
+
+      <p class="mb-4 sm:mb-6">Whatever the reason, doing it manually is insane when a text comparison tool can highlight every single difference in seconds.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">What Is Text Comparison?</h3>
+      <p class="mb-4 sm:mb-6">Text comparison (also called text diff, diff checking, or document comparison) is the process of analyzing two blocks of text and identifying every difference between them. Differences include:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Added text</strong> — Content present in the second text but not the first</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Removed text</strong> — Content present in the first text but not the second</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Modified text</strong> — Content that exists in both texts but has been changed</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Moved text</strong> — Content that appears in a different position</li>
+      </ul>
+      <p class="mb-4 sm:mb-6">Our tool uses sophisticated diff algorithms (based on the same technology behind Git version control) to find differences at the character, word, or line level.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">How to Use Our Text Comparison Tool</h3>
+      <ol class="list-decimal pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Paste the original text in the left panel</li>
+        <li class="mb-1.5 sm:mb-2">Paste the modified text in the right panel</li>
+        <li class="mb-1.5 sm:mb-2">Click "Compare"</li>
+        <li class="mb-1.5 sm:mb-2">Review the highlighted differences</li>
+      </ol>
+      <p class="mb-4 sm:mb-6">That's literally it. The tool highlights additions in green, deletions in red, and modifications in yellow. You can see at a glance exactly what changed.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Comparison Modes</h3>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Character-level diff</strong> — Shows differences down to individual characters. Perfect for spotting typos, spelling changes, and subtle modifications.</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Word-level diff</strong> — Groups differences by words. Easier to read for general text comparison.</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Line-level diff</strong> — Shows which entire lines were added, removed, or changed. Best for code comparison and large documents.</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Additional Features</h3>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Ignore whitespace</strong> — Treats different amounts of spacing as identical</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Ignore case</strong> — Treats uppercase and lowercase as the same</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Side-by-side view</strong> — See both texts with differences highlighted in parallel</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Inline view</strong> — See differences merged into a single view with color coding</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Summary statistics</strong> — Total additions, deletions, and modifications at a glance</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Export diff report</strong> — Download the comparison results as HTML or PDF</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Who Needs a Text Comparison Tool?</h3>
+      <p class="mb-4 sm:mb-6">More people than you'd think:</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Writers and Editors</strong><br>Comparing drafts is fundamental to the editing process. When an editor returns your manuscript with changes, you need to know exactly what they modified. Our tool shows every word that was added, removed, or rephrased.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Legal Professionals</strong><br>Contract reviews require meticulous comparison. When a counterparty sends back a revised contract, every changed word could have legal implications. A text diff tool catches changes that human eyes might miss — including deliberately subtle modifications.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Developers and Programmers</strong><br>Code comparison is bread and butter for developers. While most use Git diff for version-controlled files, our tool is perfect for comparing:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Code snippets from different sources</li>
+        <li class="mb-1.5 sm:mb-2">Configuration files across environments</li>
+        <li class="mb-1.5 sm:mb-2">API responses between versions</li>
+        <li class="mb-1.5 sm:mb-2">Database schema definitions</li>
+      </ul>
+
+      <p class="mb-4 sm:mb-6"><strong>Teachers and Professors</strong><br>Detecting plagiarism or comparing student submissions becomes straightforward. Paste two suspicious papers and instantly see the similarities and differences.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Content Managers</strong><br>When updating website copy, blog posts, or marketing materials, comparing old and new versions ensures nothing important was accidentally deleted.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Translators</strong><br>Comparing source text versions helps translators identify what changed so they only need to re-translate modified sections.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Quality Assurance Teams</strong><br>Comparing expected output with actual output is a fundamental testing practice. Our tool makes it easy to spot discrepancies.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Real-World Use Cases</h3>
+      <p class="mb-4 sm:mb-6"><strong>"What Did They Change in the Contract?"</strong><br>You sent a contract to a client. They sent it back "with a few minor edits." But did they really just fix typos, or did they also change the payment terms on page 7? Paste both versions, hit Compare, and find out in seconds.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>"Which Version of This Code Is Correct?"</strong><br>Two developers made changes to the same file. Now you need to merge them. Compare both versions to see what each person changed and resolve conflicts intelligently.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>"Did the API Response Change?"</strong><br>You're debugging an issue where your application broke after an API update. Compare the old API response with the new one to pinpoint exactly what changed in the data structure.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>"Is This Plagiarized?"</strong><br>A student's essay reads suspiciously similar to an article you found online. Paste both into the comparison tool and the similarities (and differences) become immediately obvious.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>"What Did I Change Since Yesterday?"</strong><br>You've been editing a document all day and can't remember what you've changed. Compare today's version with yesterday's backup to see a complete changelog.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">How Text Comparison Algorithms Work</h3>
+      <p class="mb-4 sm:mb-6">I won't bore you with the full computer science lecture, but understanding the basics helps you appreciate what the tool is doing.</p>
+      <p class="mb-4 sm:mb-6">Most text diff tools use variations of the Longest Common Subsequence (LCS) algorithm or the Myers diff algorithm. Here's the simplified version:</p>
+      <ol class="list-decimal pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">The algorithm reads both texts</li>
+        <li class="mb-1.5 sm:mb-2">It finds the longest sequence of characters/words/lines that appear in both texts in the same order</li>
+        <li class="mb-1.5 sm:mb-2">Anything in the first text that's not in this common sequence is marked as "deleted"</li>
+        <li class="mb-1.5 sm:mb-2">Anything in the second text that's not in this common sequence is marked as "added"</li>
+        <li class="mb-1.5 sm:mb-2">Segments that differ but appear in the same position are marked as "modified"</li>
+      </ol>
+      <p class="mb-4 sm:mb-6">The Myers algorithm (used by Git) is particularly efficient, finding the shortest edit script — the minimum number of changes needed to transform one text into the other.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Tips for Better Text Comparison</h3>
+      <p class="mb-4 sm:mb-6"><strong>Clean Your Text First</strong><br>Remove headers, footers, page numbers, and other boilerplate that will show up as differences but aren't meaningful.</p>
+      <p class="mb-4 sm:mb-6"><strong>Use the Right Comparison Mode</strong><br>Comparing code? Use line-level diff. Comparing prose? Use word-level diff. Looking for subtle typos? Use character-level diff.</p>
+      <p class="mb-4 sm:mb-6"><strong>Ignore What Doesn't Matter</strong><br>If formatting differences (whitespace, capitalization) aren't important, enable the ignore options. This reduces noise and highlights only meaningful changes.</p>
+      <p class="mb-4 sm:mb-6"><strong>Compare Sections Separately</strong><br>For very long documents, comparing the entire thing at once can be overwhelming. Break it into sections and compare them individually for a more manageable review.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Frequently Asked Questions</h3>
+      <p class="mb-4 sm:mb-6"><strong>How large of a text can I compare?</strong><br>Our tool handles texts up to 100,000 characters each. That's roughly 20,000 words — enough for most documents, code files, and contracts.</p>
+      <p class="mb-4 sm:mb-6"><strong>Does the tool store my text?</strong><br>No. All comparison happens in your browser. Your text is never sent to our servers or stored anywhere.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can I compare files directly?</strong><br>Yes. You can upload .txt, .md, .csv, .json, .html, and other text-based files directly instead of pasting content.</p>
+      <p class="mb-4 sm:mb-6"><strong>Does it work with code?</strong><br>Absolutely. The tool handles any text-based content, including source code in any programming language.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can I export the comparison results?</strong><br>Yes. Download the diff report as an HTML file or copy the highlighted results to your clipboard.</p>
+      <p class="mb-4 sm:mb-6"><strong>Is it free?</strong><br>Completely free. No limits, no registration, no premium features locked behind a paywall.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why Our Text Comparison Tool?</h3>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Three comparison modes</strong> — Character, word, and line level</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Clean visual output</strong> — Color-coded differences that are easy to scan</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Side-by-side and inline views</strong> — Choose your preferred layout</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Flexible options</strong> — Ignore whitespace, case, and other noise</li>
+        <li class="mb-1.5 sm:mb-2"><strong>File upload support</strong> — Compare files directly without copy-pasting</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Privacy guaranteed</strong> — Client-side processing only</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Fast</strong> — Handles large texts without lag</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">The Quick Version</h3>
+      <p class="mb-4 sm:mb-6">Comparing text manually is slow, unreliable, and unnecessary. Our text diff tool finds every difference between two texts in seconds — whether you're reviewing contracts, checking code, editing documents, or investigating plagiarism.</p>
+      <p class="font-medium text-ink mt-6 sm:mt-8">Paste. Compare. Done. Every change, highlighted and accounted for.</p>
+    `}>
+  </section>
 </Layout>

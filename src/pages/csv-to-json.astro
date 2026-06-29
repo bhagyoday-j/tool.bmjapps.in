@@ -22,4 +22,206 @@ import { CsvToJson } from '../components/tools/CsvToJson';
   <div class="w-full flex-1 flex flex-col px-6 py-8 container mx-auto max-w-[1400px]">
     <CsvToJson client:idle />
   </div>
+
+  <section class="w-full bg-canvas py-[48px] sm:py-[64px] border-t border-hairline">
+    <div class="container mx-auto max-w-[1000px] px-4 sm:px-6 text-body text-[14px] sm:text-[16px] leading-relaxed" set:html={`
+      <h2 class="text-[22px] sm:text-[28px] font-semibold tracking-[-1.12px] text-ink mb-4 sm:mb-6">CSV to JSON Converter – Transform Your CSV Data to JSON Format Instantly</h2>
+      <p class="mb-4 sm:mb-6">If you've spent any time working with data, you've dealt with CSV files. They're everywhere — spreadsheet exports, database dumps, analytics reports, CRM exports, you name it. CSV is the universal lingua franca of tabular data.</p>
+      
+      <p class="mb-4 sm:mb-6">But modern applications, APIs, and databases increasingly expect data in JSON format. And that's where the headache begins.</p>
+
+      <p class="mb-4 sm:mb-6">Manually converting CSV to JSON is tedious and error-prone. Writing a script for a one-off conversion feels like overkill. And finding a converter that actually handles your data correctly — with proper types, nested structures, and edge cases — is harder than it should be.</p>
+
+      <p class="mb-4 sm:mb-6">That's exactly why we built this CSV to JSON converter. Paste your CSV data, click convert, and get properly structured JSON output instantly.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">What Is CSV?</h3>
+      <p class="mb-4 sm:mb-6">CSV stands for Comma-Separated Values. It's a plain text format where each line represents a row of data, and columns within each row are separated by commas (or sometimes semicolons, tabs, or pipes).</p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">name,age,city,email
+John Smith,30,New York,john@example.com
+Jane Doe,25,San Francisco,jane@example.com
+Bob Johnson,35,Chicago,bob@example.com</code></pre>
+      <p class="mb-4 sm:mb-6">CSV is universally supported. You can open it in Excel, Google Sheets, Notepad, or any programming language. It's simple, lightweight, and human-readable.</p>
+      <p class="mb-4 sm:mb-6">But CSV has serious limitations: no data types (everything is a string), no nested structures, no standardized way to handle commas within values, and no metadata.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">What Is JSON?</h3>
+      <p class="mb-4 sm:mb-6">JSON (JavaScript Object Notation) is a structured data format that supports data types, nesting, and complex structures.</p>
+      <p class="mb-4 sm:mb-6">The same data in JSON:</p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">[
+  {
+    "name": "John Smith",
+    "age": 30,
+    "city": "New York",
+    "email": "john@example.com"
+  },
+  {
+    "name": "Jane Doe",
+    "age": 25,
+    "city": "San Francisco",
+    "email": "jane@example.com"
+  },
+  {
+    "name": "Bob Johnson",
+    "age": 35,
+    "city": "Chicago",
+    "email": "bob@example.com"
+  }
+]</code></pre>
+      <p class="mb-4 sm:mb-6">Notice how JSON preserves data types (age is a number, not a string), clearly labels each field, and supports nesting for complex data structures.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why Convert CSV to JSON?</h3>
+      <p class="mb-4 sm:mb-6"><strong>API Integration</strong><br>Most modern APIs expect JSON request bodies and return JSON responses. If your data is in CSV format, you need to convert it before sending it to an API.</p>
+      <p class="mb-4 sm:mb-6"><strong>Web Development</strong><br>Frontend applications built with React, Vue, Angular, or vanilla JavaScript consume JSON natively. CSV requires parsing libraries and additional processing.</p>
+      <p class="mb-4 sm:mb-6"><strong>Database Import</strong><br>NoSQL databases like MongoDB, CouchDB, and Firebase use JSON (or BSON) as their native format. Importing CSV data requires conversion.</p>
+      <p class="mb-4 sm:mb-6"><strong>Configuration Files</strong><br>Many applications use JSON for configuration. Converting tabular configuration data from CSV to JSON is a common task.</p>
+      <p class="mb-4 sm:mb-6"><strong>Data Transformation Pipelines</strong><br>ETL (Extract, Transform, Load) pipelines frequently need to convert between formats. CSV-in, JSON-out is one of the most common transformations.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">How to Use Our CSV to JSON Converter</h3>
+      <ol class="list-decimal pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Paste your CSV data or upload a .csv file</li>
+        <li class="mb-1.5 sm:mb-2">Configure options:</li>
+      </ol>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Select the delimiter (comma, semicolon, tab, pipe)</li>
+        <li class="mb-1.5 sm:mb-2">Choose whether the first row contains headers</li>
+        <li class="mb-1.5 sm:mb-2">Enable automatic type detection (numbers, booleans, null values)</li>
+      </ul>
+      <ol class="list-decimal pl-5 sm:pl-6 mb-4 sm:mb-6" start="3">
+        <li class="mb-1.5 sm:mb-2">Click "Convert"</li>
+        <li class="mb-1.5 sm:mb-2">Copy the JSON output or download it as a .json file</li>
+      </ol>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Conversion Options</h3>
+      <p class="mb-4 sm:mb-6"><strong>Delimiter Selection</strong><br>Not all CSV files use commas. European files often use semicolons (because commas are used as decimal separators). Tab-separated files (TSV) use tabs. Our tool auto-detects the delimiter in most cases, but you can manually specify it.</p>
+      <p class="mb-4 sm:mb-6"><strong>Header Row</strong><br>If your first row contains column headers, they become the JSON keys. If not, the tool generates numeric keys (0, 1, 2...) or you can provide custom key names.</p>
+      <p class="mb-4 sm:mb-6"><strong>Type Detection</strong><br>By default, our converter automatically detects data types:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Numbers are converted to numeric types (not strings)</li>
+        <li class="mb-1.5 sm:mb-2">"true" and "false" become boolean values</li>
+        <li class="mb-1.5 sm:mb-2">Empty values become null</li>
+        <li class="mb-1.5 sm:mb-2">Everything else remains a string</li>
+      </ul>
+      <p class="mb-4 sm:mb-6">You can disable this and keep everything as strings if needed.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Nested JSON Output</strong><br>For CSV files with dot-notation headers, our tool can generate nested JSON:</p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">name,address.city,address.state,address.zip
+John,New York,NY,10001</code></pre>
+      <p class="mb-4 sm:mb-6">Becomes:</p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">[
+  {
+    "name": "John",
+    "address": {
+      "city": "New York",
+      "state": "NY",
+      "zip": "10001"
+    }
+  }
+]</code></pre>
+      <p class="mb-4 sm:mb-6">This is incredibly useful when preparing data for APIs that expect nested structures.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Handling Edge Cases</h3>
+      <p class="mb-4 sm:mb-6">CSV seems simple, but edge cases are everywhere. Our converter handles them all:</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Commas Inside Values</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">name,description
+"Smith, John","Tall, dark, and handsome"</code></pre>
+      <p class="mb-4 sm:mb-6">Values containing commas are enclosed in double quotes. Our parser correctly identifies these and doesn't split them.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Quotes Inside Quoted Values</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">name,quote
+John,"He said ""hello"" to everyone"</code></pre>
+      <p class="mb-4 sm:mb-6">Double quotes within quoted values are escaped by doubling them. Our parser handles this correctly.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Newlines Inside Values</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">name,address
+John,"123 Main St
+Apt 4
+New York, NY"</code></pre>
+      <p class="mb-4 sm:mb-6">Multi-line values within quotes are preserved as-is in the JSON output.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Empty Values</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">name,age,email
+John,,john@example.com</code></pre>
+      <p class="mb-4 sm:mb-6">Empty values are converted to null (or empty strings, depending on your preference).</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Unicode Characters</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">name,city
+José,São Paulo
+田中,東京</code></pre>
+      <p class="mb-4 sm:mb-6">Full Unicode support. Accented characters, CJK characters, emoji — everything is preserved correctly.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Common CSV to JSON Conversion Mistakes</h3>
+      <p class="mb-4 sm:mb-6"><strong>Not Specifying the Correct Delimiter</strong><br>If your file uses semicolons but the converter expects commas, your output will be a mess. Always verify the delimiter.</p>
+      <p class="mb-4 sm:mb-6"><strong>Losing Data Types</strong><br>Naive converters treat everything as strings. Numbers should be numbers, booleans should be booleans. Make sure type detection is enabled.</p>
+      <p class="mb-4 sm:mb-6"><strong>Ignoring Encoding Issues</strong><br>CSV files from different systems may use different character encodings (UTF-8, ISO-8859-1, Windows-1252). Incorrect encoding produces garbled text. Our tool assumes UTF-8 by default but handles other encodings as well.</p>
+      <p class="mb-4 sm:mb-6"><strong>Not Validating Output</strong><br>After conversion, always validate your JSON. Paste it into a JSON validator to make sure the structure is correct before using it in your application.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">CSV to JSON in Different Programming Languages</h3>
+      <p class="mb-4 sm:mb-6">While our online tool is the fastest option for quick conversions, here's how you'd do it programmatically if needed:</p>
+      <p class="mb-4 sm:mb-6"><strong>Python</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">import csv, json
+
+with open('data.csv', 'r') as f:
+    reader = csv.DictReader(f)
+    data = list(reader)
+
+with open('data.json', 'w') as f:
+    json.dump(data, f, indent=2)</code></pre>
+      <p class="mb-4 sm:mb-6"><strong>JavaScript (Node.js)</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">const csv = require('csv-parser');
+const fs = require('fs');
+
+const results = [];
+fs.createReadStream('data.csv')
+  .pipe(csv())
+  .on('data', (data) => results.push(data))
+  .on('end', () => {
+    fs.writeFileSync('data.json', JSON.stringify(results, null, 2));
+  });</code></pre>
+      <p class="mb-4 sm:mb-6">But honestly, for one-off conversions, just use our tool. It's faster.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">JSON Output Formats</h3>
+      <p class="mb-4 sm:mb-6">Our converter offers multiple output formats:</p>
+      <p class="mb-4 sm:mb-6"><strong>Array of Objects (Default)</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">[
+  {"name": "John", "age": 30},
+  {"name": "Jane", "age": 25}
+]</code></pre>
+      <p class="mb-4 sm:mb-6">Most common format. Each CSV row becomes a JSON object in an array.</p>
+      <p class="mb-4 sm:mb-6"><strong>Object with Arrays</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">{
+  "name": ["John", "Jane"],
+  "age": [30, 25]
+}</code></pre>
+      <p class="mb-4 sm:mb-6">Column-oriented format. Useful for charting libraries and data analysis.</p>
+      <p class="mb-4 sm:mb-6"><strong>Keyed Object</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">{
+  "John": {"age": 30, "city": "New York"},
+  "Jane": {"age": 25, "city": "San Francisco"}
+}</code></pre>
+      <p class="mb-4 sm:mb-6">Uses a specified column as the object key. Useful when you need to look up records by a unique identifier.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Frequently Asked Questions</h3>
+      <p class="mb-4 sm:mb-6"><strong>Can I convert JSON back to CSV?</strong><br>Yes! We also have a JSON to CSV converter. Data conversion works both ways.</p>
+      <p class="mb-4 sm:mb-6"><strong>What's the maximum file size I can convert?</strong><br>Our tool handles CSV files up to 10 MB. For larger files, you may need a programmatic solution.</p>
+      <p class="mb-4 sm:mb-6"><strong>Does the tool preserve column order?</strong><br>Yes. JSON object keys appear in the same order as your CSV columns.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can I convert Excel files to JSON?</strong><br>Not directly. Export your Excel file as CSV first, then convert the CSV to JSON using our tool.</p>
+      <p class="mb-4 sm:mb-6"><strong>Is my data safe?</strong><br>Absolutely. All conversion happens in your browser. No data is uploaded to any server.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why Our CSV to JSON Converter?</h3>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Smart delimiter detection</strong> — Automatically identifies commas, semicolons, tabs, and pipes</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Automatic type detection</strong> — Numbers, booleans, and null values are properly typed</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Nested JSON support</strong> — Dot-notation headers create nested structures</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Multiple output formats</strong> — Array of objects, column arrays, or keyed objects</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Edge case handling</strong> — Quoted values, embedded commas, multi-line fields, Unicode</li>
+        <li class="mb-1.5 sm:mb-2"><strong>No limits</strong> — Convert files up to 10 MB</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Privacy</strong> — Client-side processing only</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Free</strong> — No registration, no premium tiers</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Wrapping Up</h3>
+      <p class="mb-4 sm:mb-6">Converting CSV to JSON shouldn't be a chore. Whether you're preparing data for an API, importing records into a NoSQL database, or transforming spreadsheet exports for a web application, our converter handles it quickly and correctly.</p>
+      <p class="font-medium text-ink mt-6 sm:mt-8">Paste your CSV. Get your JSON. Move on with your day.</p>
+    `}>
+  </section>
 </Layout>

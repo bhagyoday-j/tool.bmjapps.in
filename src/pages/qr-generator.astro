@@ -22,4 +22,149 @@ import { QrGenerator } from '../components/tools/QrGenerator';
   <div class="w-full flex-1 flex flex-col px-6 py-12 container mx-auto max-w-[1000px]">
     <QrGenerator client:idle />
   </div>
+
+  <section class="w-full bg-canvas py-[48px] sm:py-[64px] border-t border-hairline">
+    <div class="container mx-auto max-w-[1000px] px-4 sm:px-6 text-body text-[14px] sm:text-[16px] leading-relaxed" set:html={`
+      <h2 class="text-[22px] sm:text-[28px] font-semibold tracking-[-1.12px] text-ink mb-4 sm:mb-6">QR Code Generator – Create Free Custom QR Codes for URLs, Text, Wi-Fi & More</h2>
+      <p class="mb-4 sm:mb-6">QR codes are everywhere. Restaurant menus. Business cards. Product packaging. Event tickets. Billboard ads. Payment terminals. That little square grid of black and white dots has become one of the most versatile tools in modern communication — and for good reason.</p>
+      
+      <p class="mb-4 sm:mb-6">A QR code takes any piece of information and converts it into a scannable image that anyone with a smartphone can read in less than a second. No typing URLs. No manual data entry. Just point, scan, done.</p>
+
+      <p class="mb-4 sm:mb-6">But here's the thing — you don't need to be a tech company or a marketing agency to use QR codes. Anyone can create one in seconds, and our free QR code generator makes it ridiculously easy.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">What Is a QR Code?</h3>
+      <p class="mb-4 sm:mb-6">QR stands for Quick Response. It's a two-dimensional barcode invented in 1994 by a Japanese company called Denso Wave. Unlike traditional barcodes that store data in horizontal lines, QR codes store data both horizontally and vertically, allowing them to hold significantly more information.</p>
+      <p class="mb-4 sm:mb-6">A standard QR code can store:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Up to 7,089 numeric characters</li>
+        <li class="mb-1.5 sm:mb-2">Up to 4,296 alphanumeric characters</li>
+        <li class="mb-1.5 sm:mb-2">Up to 2,953 bytes of binary data</li>
+        <li class="mb-1.5 sm:mb-2">Up to 1,817 Kanji characters</li>
+      </ul>
+      <p class="mb-4 sm:mb-6">That's enough for a URL, a paragraph of text, contact information, Wi-Fi credentials, or even a small file.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">What Can You Encode in a QR Code?</h3>
+      <p class="mb-4 sm:mb-6">Our generator supports multiple data types:</p>
+
+      <p class="mb-4 sm:mb-6"><strong>URLs and Website Links</strong><br>The most common use case. Encode any website URL and anyone who scans the code gets taken directly to that page. Perfect for:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Business websites</li>
+        <li class="mb-1.5 sm:mb-2">Landing pages</li>
+        <li class="mb-1.5 sm:mb-2">Social media profiles</li>
+        <li class="mb-1.5 sm:mb-2">Product pages</li>
+        <li class="mb-1.5 sm:mb-2">App download links</li>
+      </ul>
+
+      <p class="mb-4 sm:mb-6"><strong>Plain Text</strong><br>Encode any text message up to 4,296 characters. When scanned, the text appears on the user's screen.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Wi-Fi Network Credentials</strong><br>This one is brilliant for homes, offices, restaurants, and hotels. Encode your Wi-Fi network name, password, and encryption type into a QR code. Guests scan it and connect instantly — no more spelling out your 20-character password.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Email Addresses</strong><br>Encode an email address so that scanning the code opens a new email pre-addressed to you. You can even pre-fill the subject line and body text.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Phone Numbers</strong><br>Scanning the code initiates a phone call. Great for business cards, customer service signs, and emergency contact information.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>SMS Messages</strong><br>Pre-fill a text message with a phone number and message body. Useful for text-to-vote campaigns, customer feedback, and opt-in services.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>vCards (Contact Information)</strong><br>Encode your full contact details — name, phone, email, company, address, website — into a QR code. When scanned, it adds your contact directly to the user's phone. Digital business cards at their finest.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Geographic Locations</strong><br>Encode GPS coordinates that open in the user's maps application. Perfect for event venues, store locations, and meeting points.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">How to Create a QR Code with Our Tool</h3>
+      <p class="mb-4 sm:mb-6">The process is intentionally simple:</p>
+      <ol class="list-decimal pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Select the type of content you want to encode (URL, text, Wi-Fi, email, etc.)</li>
+        <li class="mb-1.5 sm:mb-2">Enter your data in the input field</li>
+        <li class="mb-1.5 sm:mb-2">Customize the appearance — colors, size, error correction level</li>
+        <li class="mb-1.5 sm:mb-2">Click "Generate QR Code"</li>
+        <li class="mb-1.5 sm:mb-2">Download your QR code as PNG, SVG, or PDF</li>
+      </ol>
+      <p class="mb-4 sm:mb-6">Done. Your QR code is ready to print, share, or embed anywhere.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Customization Options</h3>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Foreground color</strong> — Change the dots from black to any color that matches your brand</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Background color</strong> — White is standard, but you can use any color</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Size</strong> — From tiny (150x150px) to large (2000x2000px)</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Error correction level</strong> — Low (7%), Medium (15%), Quartile (25%), High (30%). Higher levels mean the code still works even if partially damaged or obscured</li>
+        <li class="mb-1.5 sm:mb-2"><strong>File format</strong> — PNG for digital use, SVG for scalable print, PDF for documents</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">QR Code Use Cases (Real-World Examples)</h3>
+      <p class="mb-4 sm:mb-6"><strong>Restaurant Menus</strong><br>Post-COVID, digital menus accessed via QR codes have become the norm. Place a QR code on each table that links to your online menu. Update your menu anytime without reprinting.</p>
+      <p class="mb-4 sm:mb-6"><strong>Business Cards</strong><br>Add a QR code to your business card that links to your LinkedIn profile, portfolio, or vCard. Instead of manually typing your contact info, people simply scan and save.</p>
+      <p class="mb-4 sm:mb-6"><strong>Product Packaging</strong><br>Link to instruction manuals, warranty registration, nutritional information, or customer support. Keeps packaging clean while providing access to detailed information.</p>
+      <p class="mb-4 sm:mb-6"><strong>Event Management</strong><br>QR codes on tickets for fast check-in. QR codes on event signage linking to schedules, maps, and speaker bios. QR codes for session feedback forms.</p>
+      <p class="mb-4 sm:mb-6"><strong>Marketing & Advertising</strong><br>Print ads, billboards, flyers, and posters with QR codes linking to campaign landing pages, promotional offers, or contest entries. Bridge the gap between physical and digital marketing.</p>
+      <p class="mb-4 sm:mb-6"><strong>Real Estate</strong><br>Place QR codes on "For Sale" signs linking to virtual tours, property details, and agent contact information. Prospective buyers get instant access to everything they need.</p>
+      <p class="mb-4 sm:mb-6"><strong>Education</strong><br>Teachers can create QR codes linking to supplementary reading, video lectures, assignment submissions, and class resources. Students scan and access materials instantly.</p>
+      <p class="mb-4 sm:mb-6"><strong>Payments</strong><br>In many countries, QR code payments have replaced card transactions. Display a QR code at your point of sale for instant mobile payments.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">QR Code Best Practices</h3>
+      <p class="mb-4 sm:mb-6"><strong>Size Matters</strong><br>A QR code needs to be large enough to scan reliably. The general rule:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Scanning distance ÷ 10 = minimum QR code size</li>
+        <li class="mb-1.5 sm:mb-2">At 10 feet away, your QR code should be at least 1 foot across</li>
+        <li class="mb-1.5 sm:mb-2">On a business card, 0.8 inches (2cm) is the minimum practical size</li>
+      </ul>
+
+      <p class="mb-4 sm:mb-6"><strong>Contrast Is Critical</strong><br>QR codes need strong contrast between the foreground and background colors. Dark modules on a light background works best. Avoid:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Light colors on light backgrounds</li>
+        <li class="mb-1.5 sm:mb-2">Similar hue combinations (blue on purple)</li>
+        <li class="mb-1.5 sm:mb-2">Transparent backgrounds</li>
+      </ul>
+
+      <p class="mb-4 sm:mb-6"><strong>Test Before Printing</strong><br>Always — and I mean always — test your QR code before printing 10,000 flyers. Scan it with multiple devices and QR reader apps. Verify it goes to the correct destination.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Use Higher Error Correction for Physical Materials</strong><br>If your QR code will be on materials that might get dirty, wrinkled, or partially covered, use the High (30%) error correction level. It makes the code slightly denser but significantly more resilient.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Include a Call to Action</strong><br>Don't just slap a QR code on something and expect people to scan it. Add text like:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">"Scan for menu"</li>
+        <li class="mb-1.5 sm:mb-2">"Scan to connect to Wi-Fi"</li>
+        <li class="mb-1.5 sm:mb-2">"Scan for 20% off"</li>
+        <li class="mb-1.5 sm:mb-2">"Scan to learn more"</li>
+      </ul>
+      <p class="mb-4 sm:mb-6">People need a reason to pull out their phone.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Don't Link to Non-Mobile-Friendly Pages</strong><br>If your QR code links to a website, make sure that website is mobile responsive. People scan QR codes with phones, not desktops.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Static vs. Dynamic QR Codes</h3>
+      <p class="mb-4 sm:mb-6"><strong>Static QR Codes</strong><br>The data is encoded directly in the QR code pattern. Once generated, it cannot be changed. If you encode a URL, that URL is permanent.</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Pros: No expiration, works offline, no third-party dependencies</li>
+        <li class="mb-1.5 sm:mb-2">Cons: Can't update the destination after printing</li>
+      </ul>
+
+      <p class="mb-4 sm:mb-6"><strong>Dynamic QR Codes</strong><br>The QR code links to a redirect URL that you control. You can change the destination anytime without reprinting the QR code.</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Pros: Editable, trackable (scan analytics), flexible</li>
+        <li class="mb-1.5 sm:mb-2">Cons: Depends on redirect service availability</li>
+      </ul>
+      <p class="mb-4 sm:mb-6">Our tool generates static QR codes for maximum reliability and privacy.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Frequently Asked Questions</h3>
+      <p class="mb-4 sm:mb-6"><strong>Do QR codes expire?</strong><br>Static QR codes never expire. The data is encoded in the image itself, so it works forever.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can I create a QR code for free?</strong><br>Yes! Our tool is completely free with no watermarks, no limits, and no account required.</p>
+      <p class="mb-4 sm:mb-6"><strong>What's the maximum data a QR code can hold?</strong><br>Approximately 4,296 alphanumeric characters or 7,089 numeric characters. For practical purposes, shorter data produces simpler, more scannable codes.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can QR codes be different colors?</strong><br>Yes, but maintain high contrast between foreground and background. The modules (dots) should always be darker than the background.</p>
+      <p class="mb-4 sm:mb-6"><strong>How do I scan a QR code?</strong><br>Most modern smartphones can scan QR codes directly from the camera app. Just point your camera at the code, and a notification will appear.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can I put a logo in the center of my QR code?</strong><br>With high error correction, you can overlay a small logo in the center without breaking the code. Keep the logo under 30% of the QR code area.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why Use Our QR Code Generator?</h3>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Multiple data types</strong> — URLs, text, Wi-Fi, email, phone, SMS, vCard, location</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Full customization</strong> — Colors, sizes, error correction, file formats</li>
+        <li class="mb-1.5 sm:mb-2"><strong>High-resolution downloads</strong> — PNG, SVG, and PDF options</li>
+        <li class="mb-1.5 sm:mb-2"><strong>No watermarks</strong> — Your QR codes are clean and professional</li>
+        <li class="mb-1.5 sm:mb-2"><strong>No registration</strong> — Generate unlimited QR codes without signing up</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Privacy</strong> — No data stored, no tracking, no analytics on your codes</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Mobile friendly</strong> — Generate QR codes from your phone or tablet</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Bottom Line</h3>
+      <p class="mb-4 sm:mb-6">QR codes bridge the physical and digital worlds. They're free to create, easy to use, and incredibly versatile. Whether you're a small business owner, a teacher, an event organizer, or just someone who wants to share their Wi-Fi password without spelling it out, our QR code generator gets the job done in seconds.</p>
+      <p class="font-medium text-ink mt-6 sm:mt-8">Create your QR code now. It takes less time than reading this sentence.</p>
+    `}>
+  </section>
 </Layout>

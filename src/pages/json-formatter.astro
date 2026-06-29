@@ -22,4 +22,135 @@ import { JsonFormatter } from '../components/tools/JsonFormatter';
   <div class="w-full flex-1 flex flex-col px-6 py-8 container mx-auto max-w-[1400px]">
     <JsonFormatter client:idle />
   </div>
+
+  <section class="w-full bg-canvas py-[48px] sm:py-[64px] border-t border-hairline">
+    <div class="container mx-auto max-w-[1000px] px-4 sm:px-6 text-body text-[14px] sm:text-[16px] leading-relaxed" set:html={`
+      <h2 class="text-[22px] sm:text-[28px] font-semibold tracking-[-1.12px] text-ink mb-4 sm:mb-6">JSON Formatter Online – Clean, Validate & Beautify Your JSON Data in Seconds</h2>
+      <p class="mb-4 sm:mb-6">Have you ever stared at a massive wall of unformatted JSON and felt your eyes glaze over? You're not alone. Whether you're a seasoned developer debugging an API response or a beginner trying to understand data structures, messy JSON is an absolute headache. That's exactly why a reliable JSON formatter is one of the most essential tools in any developer's toolkit.</p>
+      
+      <p class="mb-4 sm:mb-6">In this guide, I'll walk you through everything you need to know about formatting JSON — why it matters, how to do it properly, and how our free online JSON formatter can save you hours of frustration.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">What Exactly Is JSON?</h3>
+      <p class="mb-4 sm:mb-6">JSON stands for JavaScript Object Notation. It's a lightweight data interchange format that humans can read and machines can parse without breaking a sweat. You'll find JSON everywhere — REST APIs, configuration files, databases, mobile apps, and web applications.</p>
+
+      <p class="mb-4 sm:mb-6">Here's what raw JSON looks like when it comes back from an API:</p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">&#123;&quot;name&quot;:&quot;John&quot;,&quot;age&quot;:30,&quot;city&quot;:&quot;New York&quot;,&quot;skills&quot;:[&quot;JavaScript&quot;,&quot;Python&quot;,&quot;SQL&quot;],&quot;employed&quot;:true&#125;</code></pre>
+      <p class="mb-4 sm:mb-6">Not exactly easy on the eyes, right? Now imagine dealing with hundreds or thousands of lines like that.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why Do You Need a JSON Formatter?</h3>
+      <p class="mb-4 sm:mb-6">Let me be blunt — working with unformatted JSON is like reading a novel with no paragraphs, no chapters, and no punctuation. You can do it, but why would you?</p>
+
+      <p class="mb-4 sm:mb-6">Here's why formatting your JSON matters:</p>
+      <ol class="list-decimal pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Readability</strong> — Formatted JSON uses proper indentation, line breaks, and spacing. You can instantly see the hierarchy of your data — which objects are nested inside others, where arrays begin and end, and how key-value pairs relate to each other.</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Debugging Made Easy</strong> — When something goes wrong with your API response or your configuration file, the first thing you need to do is read the data. A JSON beautifier transforms that single-line mess into a structured, tree-like format where errors jump out at you.</li>
+        <li class="mb-1.5 sm:mb-2"><strong>JSON Validation</strong> — Our tool doesn't just format your JSON — it validates it too. Missing a comma? Extra bracket? Mismatched quotes? The tool catches these syntax errors instantly and tells you exactly where the problem is.</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Collaboration</strong> — When you share JSON data with teammates, formatted output is simply professional. Nobody wants to receive a Slack message with a 500-character single-line JSON string.</li>
+      </ol>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">How to Use Our Free Online JSON Formatter</h3>
+      <p class="mb-4 sm:mb-6">Using the tool is dead simple. No signup, no downloads, no nonsense.</p>
+      <ol class="list-decimal pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Paste your raw JSON into the input box on the left side.</li>
+        <li class="mb-1.5 sm:mb-2">Click the "Format" button.</li>
+        <li class="mb-1.5 sm:mb-2">Your beautifully formatted JSON appears on the right side, ready to copy.</li>
+      </ol>
+      <p class="mb-4 sm:mb-6">That's it. Three steps. Takes about two seconds.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Features You'll Actually Use</h3>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>JSON Beautify</strong> — Adds proper indentation with 2 or 4 spaces (your choice)</li>
+        <li class="mb-1.5 sm:mb-2"><strong>JSON Minify</strong> — Strips all whitespace for production use, reducing file size</li>
+        <li class="mb-1.5 sm:mb-2"><strong>JSON Validator</strong> — Checks your JSON syntax and highlights errors with line numbers</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Tree View</strong> — Visualize your JSON as a collapsible tree structure</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Copy to Clipboard</strong> — One-click copying of formatted output</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Download Option</strong> — Save your formatted JSON as a .json file</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Common JSON Errors and How to Fix Them</h3>
+      <p class="mb-4 sm:mb-6">After formatting thousands of JSON files, I've seen the same mistakes come up again and again. Here are the most common ones:</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Trailing Commas</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">{
+  "name": "John",
+  "age": 30,  &larr; This trailing comma breaks everything
+}</code></pre>
+      <p class="mb-4 sm:mb-6">JSON doesn't allow trailing commas. JavaScript does, which is why this trips people up constantly.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Single Quotes Instead of Double Quotes</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">{'name': 'John'}  &larr; Wrong
+{"name": "John"}  &larr; Correct</code></pre>
+      <p class="mb-4 sm:mb-6">JSON strictly requires double quotes around both keys and string values.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Unquoted Keys</strong></p>
+      <pre class="bg-canvas-soft p-4 rounded-lg mb-4 sm:mb-6 overflow-x-auto"><code class="text-sm">{name: "John"}    &larr; Wrong
+{"name": "John"}  &larr; Correct</code></pre>
+      <p class="mb-4 sm:mb-6">Unlike JavaScript objects, JSON keys must always be wrapped in double quotes.</p>
+
+      <p class="mb-4 sm:mb-6"><strong>Missing Brackets or Braces</strong></p>
+      <p class="mb-4 sm:mb-6">When you're manually editing JSON, it's incredibly easy to delete a bracket or forget to close an array. Our JSON syntax checker catches these instantly.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">JSON Formatter vs. JSON Validator — What's the Difference?</h3>
+      <p class="mb-4 sm:mb-6">People often use these terms interchangeably, but they serve different purposes:</p>
+      <table class="w-full border-collapse border border-hairline mb-4 sm:mb-6">
+        <thead>
+          <tr class="bg-canvas-soft">
+            <th class="border border-hairline p-2 text-left">Feature</th>
+            <th class="border border-hairline p-2 text-left">JSON Formatter</th>
+            <th class="border border-hairline p-2 text-left">JSON Validator</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="border border-hairline p-2">Adds indentation</td><td class="border border-hairline p-2">Yes</td><td class="border border-hairline p-2">No</td></tr>
+          <tr><td class="border border-hairline p-2">Checks syntax</td><td class="border border-hairline p-2">Yes</td><td class="border border-hairline p-2">Yes</td></tr>
+          <tr><td class="border border-hairline p-2">Reports error location</td><td class="border border-hairline p-2">Sometimes</td><td class="border border-hairline p-2">Yes</td></tr>
+          <tr><td class="border border-hairline p-2">Minifies JSON</td><td class="border border-hairline p-2">Yes</td><td class="border border-hairline p-2">No</td></tr>
+          <tr><td class="border border-hairline p-2">Tree visualization</td><td class="border border-hairline p-2">Yes</td><td class="border border-hairline p-2">No</td></tr>
+        </tbody>
+      </table>
+      <p class="mb-4 sm:mb-6">Our tool combines both, so you get formatting and validation in one place.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Who Uses a JSON Formatter?</h3>
+      <p class="mb-4 sm:mb-6">Honestly, almost everyone in tech:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Frontend developers debugging API responses from fetch or axios calls</li>
+        <li class="mb-1.5 sm:mb-2">Backend developers checking database query outputs</li>
+        <li class="mb-1.5 sm:mb-2">QA engineers validating test data</li>
+        <li class="mb-1.5 sm:mb-2">Data analysts working with JSON exports from tools like MongoDB or Elasticsearch</li>
+        <li class="mb-1.5 sm:mb-2">DevOps engineers editing configuration files for Docker, Kubernetes, or CI/CD pipelines</li>
+        <li class="mb-1.5 sm:mb-2">Students learning about data structures and APIs</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">JSON Formatting Best Practices</h3>
+      <p class="mb-4 sm:mb-6">Over the years, I've picked up a few habits that make working with JSON significantly smoother:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2">Use 2-space indentation for web projects. It's become the industry standard, and it keeps files compact while maintaining readability.</li>
+        <li class="mb-1.5 sm:mb-2">Always validate before deploying. A single syntax error in a JSON config file can bring down your entire application. Run it through a validator first — it takes two seconds.</li>
+        <li class="mb-1.5 sm:mb-2">Minify JSON for production. Formatted JSON is great for development, but in production, you want the smallest possible file size. Use the minify feature before shipping.</li>
+        <li class="mb-1.5 sm:mb-2">Keep your JSON flat when possible. Deeply nested JSON (5+ levels) becomes hard to maintain regardless of formatting. Consider flattening your data structure if it's getting too complex.</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Frequently Asked Questions</h3>
+      <p class="mb-4 sm:mb-6"><strong>Is this JSON formatter free to use?</strong><br>Yes, completely free. No registration, no limits on usage, no hidden fees.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can I format large JSON files?</strong><br>Absolutely. Our tool handles JSON files up to several megabytes without slowing down.</p>
+      <p class="mb-4 sm:mb-6"><strong>Does the tool store my JSON data?</strong><br>No. All processing happens in your browser. Your data never touches our servers.</p>
+      <p class="mb-4 sm:mb-6"><strong>What's the difference between JSON beautify and JSON pretty print?</strong><br>They're the same thing — different names for formatting JSON with proper indentation and line breaks.</p>
+      <p class="mb-4 sm:mb-6"><strong>Can I use this tool on mobile?</strong><br>Yes. The interface is fully responsive and works on phones and tablets.</p>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Why Choose Our JSON Formatter Over Others?</h3>
+      <p class="mb-4 sm:mb-6">Look, there are dozens of JSON formatters online. Here's why ours stands out:</p>
+      <ul class="list-disc pl-5 sm:pl-6 mb-4 sm:mb-6">
+        <li class="mb-1.5 sm:mb-2"><strong>Speed</strong> — Formats instantly, even with large files</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Privacy</strong> — Client-side processing means your data stays with you</li>
+        <li class="mb-1.5 sm:mb-2"><strong>No ads cluttering the interface</strong> — Clean, distraction-free design</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Multiple output options</strong> — Beautify, minify, tree view, download</li>
+        <li class="mb-1.5 sm:mb-2"><strong>Error messages that actually make sense</strong> — Not cryptic error codes, but plain English explanations</li>
+      </ul>
+
+      <h3 class="text-[18px] sm:text-[22px] font-semibold tracking-[-0.88px] text-ink mt-6 sm:mt-8 mb-3 sm:mb-4">Final Thoughts</h3>
+      <p class="mb-4 sm:mb-6">A good JSON formatter is one of those tools you don't think about until you desperately need one. Bookmark ours, keep it in your back pocket, and the next time you're staring at an unreadable blob of JSON, you'll be glad you did.</p>
+      <p class="mb-4 sm:mb-6">Whether you need to format JSON online, validate JSON syntax, beautify a JSON response, or minify JSON for production, our tool handles it all — fast, free, and private.</p>
+      <p class="font-medium text-ink mt-6 sm:mt-8">Give it a try. Your eyes will thank you.</p>
+    `}>
+  </section>
 </Layout>
